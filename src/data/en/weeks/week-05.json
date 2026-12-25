@@ -1,0 +1,92 @@
+{
+  "week": 5,
+  "slug": "week-05",
+  "stage": 1,
+  "title": "情态动词表态度与推测（can / could / must / should / might）",
+  "summary": "情态动词不描述动作本身，而描述说话人的态度：能不能、该不该、必须、也许。",
+  "keywords": ["can", "could", "must", "should", "might"],
+  "rule": {
+    "whatItDoes": "给句子加上能力、许可、义务、建议或不确定推测。",
+    "howItWorks": "情态动词后面永远接动词原形。can/could 偏能力与可能，must 偏强判断或必须，should 偏建议，might 偏较弱可能。",
+    "commonPitfall": "不要说 must to go 或 can going。否定时意思会变：must not 是禁止，don't have to 才是不必。"
+  },
+  "sentences": [
+    {
+      "sentence": "You can borrow the ladder if you return it before dusk.",
+      "reading": "can 表许可；borrow / return 都用原形。",
+      "translation": "如果你黄昏前还回来，就可以借这架梯子。",
+      "formTag": "基础肯定",
+      "note": "can 在这里是许可，不是单纯能力。"
+    },
+    {
+      "sentence": "Visitors must not feed the deer near the wooden bridge.",
+      "reading": "must not 是禁止，语气强。",
+      "translation": "游客不得在木桥附近喂鹿。",
+      "formTag": "否定",
+      "note": "must not = 禁止，不是“不必”。"
+    },
+    {
+      "sentence": "Could you lower the music after ten, please?",
+      "reading": "Could you 比 Can you 更客气。",
+      "translation": "十点以后你能把音乐关小一点吗？",
+      "formTag": "疑问",
+      "note": "could 用于礼貌请求。"
+    },
+    {
+      "sentence": "She should call the clinic, but she might wait until morning.",
+      "reading": "should 建议；might 较弱可能。",
+      "translation": "她应该给诊所打电话，但她也许会等到早上。",
+      "formTag": "人称/时态变换",
+      "note": "同一主语上叠建议和不确定推测。"
+    },
+    {
+      "sentence": "The lights are off, so the last editor must have left already.",
+      "reading": "must have left 是对过去的强推测。",
+      "translation": "灯都关了，所以最后一位编辑一定已经走了。",
+      "formTag": "人称/时态变换",
+      "note": "must 不只表义务，也表“一定是”。"
+    },
+    {
+      "sentence": "If the trail is icy, hikers should stay on the lower path and can turn back at the shelter.",
+      "reading": "should 建议；can 许可/可能。",
+      "translation": "如果步道结冰，徒步者应走较低的那条路，也可以在庇护所折返。",
+      "formTag": "语法叠加",
+      "note": "叠上第 4 周介词 on/at，情态动词给出安全建议。"
+    },
+    {
+      "sentence": "We do not have to print the tickets, but we must bring a photo ID.",
+      "reading": "do not have to = 不必；must = 必须。",
+      "translation": "我们不必打印门票，但必须带有照片的证件。",
+      "formTag": "语法叠加",
+      "note": "叠上第 2 周助动词否定，区分不必与必须。"
+    },
+    {
+      "sentence": "Might be late. The train could be stuck again.",
+      "reading": "口语省主语；Might / could 都是不确定。",
+      "translation": "可能会晚到。火车也许又堵住了。",
+      "formTag": "口语高频",
+      "note": "口语推测常省主语，might/could 语气比 will 软。"
+    },
+    {
+      "sentence": "I should sleep earlier, yet I might finish this chapter first.",
+      "reading": "should 自我建议；might 给自己留余地。",
+      "translation": "我应该早点睡，但我也许会先把这一章看完。",
+      "formTag": "日记第一人称",
+      "note": "日记里用情态动词写自我要求和犹豫。"
+    },
+    {
+      "sentence": "Policy writers use must for non-negotiable rules and should for recommended practice that still leaves room for judgment.",
+      "reading": "must / should 对照；leaves room 是结果。",
+      "translation": "规章写作者用 must 表示不可商量的规则，用 should 表示仍留有判断空间的建议做法。",
+      "formTag": "书面/长句",
+      "note": "书面规范里情态动词直接决定语气硬度。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读情态动词时把态度读出来：can 轻松，must 干脆，might 留余地。",
+    "diaryPrompts": [
+      "写一件你今天能做、但也许不会做的事。",
+      "写一条给自己的 should 建议，以及一条 must 底线。"
+    ]
+  }
+}

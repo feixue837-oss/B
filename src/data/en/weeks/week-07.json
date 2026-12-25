@@ -1,0 +1,92 @@
+{
+  "week": 7,
+  "slug": "week-07",
+  "stage": 2,
+  "title": "完成时（重点解决中文没有的“过去时 vs 现在完成时”）",
+  "summary": "一般过去把事情钉在过去某个时间；现在完成把过去动作连到现在的结果或经验。",
+  "keywords": ["现在完成", "过去完成", "already", "yet", "since/for"],
+  "rule": {
+    "whatItDoes": "表达“到现在为止发生过、已经完成、或从过去持续到现在”的关系。",
+    "howItWorks": "have/has + 过去分词。有明确过去时间点时用一般过去；强调现在结果或未结束的时段时用现在完成。",
+    "commonPitfall": "不要说 I have seen him yesterday。有 yesterday、last week、in 2019 这类过去时间，就回到一般过去。"
+  },
+  "sentences": [
+    {
+      "sentence": "The repair shop has replaced the battery, so the scooter starts again.",
+      "reading": "has replaced 强调现在结果：车又能启动。",
+      "translation": "修理店已经换了电池，所以这辆踏板车又能启动了。",
+      "formTag": "基础肯定",
+      "note": "现在完成把过去动作连到现在结果。"
+    },
+    {
+      "sentence": "I have not opened the envelope yet, because the sender asked me to wait.",
+      "reading": "have not opened yet 是否定完成。",
+      "translation": "我还没拆信封，因为寄件人让我先等一等。",
+      "formTag": "否定",
+      "note": "not ... yet 常和现在完成一起出现。"
+    },
+    {
+      "sentence": "Have you ever walked across the old railway bridge at dawn?",
+      "reading": "Have 提前；ever 问经验。",
+      "translation": "你曾经在黎明时走过那座旧铁路桥吗？",
+      "formTag": "疑问",
+      "note": "Have you ever 问人生经验，不钉具体日期。"
+    },
+    {
+      "sentence": "She lived in Osaka for two years, and she has lived in Taipei since March.",
+      "reading": "lived 是已结束的过去；has lived since 持续到现在。",
+      "translation": "她在大阪住过两年，从三月起一直住在台北。",
+      "formTag": "人称/时态变换",
+      "note": "同一人：结束的过去用过去时，未结束的时段用完成时。"
+    },
+    {
+      "sentence": "By the time we arrived, the volunteers had already packed the remaining kits.",
+      "reading": "had packed 是过去完成，发生在 arrived 之前。",
+      "translation": "我们到达时，志愿者已经把剩下的物资包好了。",
+      "formTag": "人称/时态变换",
+      "note": "过去完成标出“过去的过去”。"
+    },
+    {
+      "sentence": "The kitchen is still messy because nobody has washed the pans from last night's dinner.",
+      "reading": "is still messy 现在状态；has washed 完成否定的原因。",
+      "translation": "厨房还是乱的，因为没人洗昨晚晚饭的锅。",
+      "formTag": "语法叠加",
+      "note": "叠上第 6 周现在状态，用完成时解释原因。"
+    },
+    {
+      "sentence": "Did you lock the side door, or has the night clerk already done it?",
+      "reading": "Did you lock 钉过去动作；has done 问现在是否已完成。",
+      "translation": "侧门是你锁的，还是夜班前台已经锁好了？",
+      "formTag": "语法叠加",
+      "note": "叠上第 2 周过去疑问，对照过去时与完成时。"
+    },
+    {
+      "sentence": "I've been on hold forever. Has anyone picked up yet?",
+      "reading": "I've been 口语缩约；yet 问是否已经发生。",
+      "translation": "我被电话等待好久了。有人接了吗？",
+      "formTag": "口语高频",
+      "note": "口语完成时常缩成 I've / Has anyone。"
+    },
+    {
+      "sentence": "I have rewritten the email twice, but I still have not sent it.",
+      "reading": "have rewritten 已做；have not sent 尚未做。",
+      "translation": "这封邮件我已经重写了两遍，但还是没发出去。",
+      "formTag": "日记第一人称",
+      "note": "日记用完成时记录“到现在为止”的进度。"
+    },
+    {
+      "sentence": "Editors prefer the present perfect when a past decision still shapes the current paragraph, and the simple past when the timeline is closed.",
+      "reading": "prefer A when ... and B when ... 对照两种时态功能。",
+      "translation": "当过去的决定仍在影响当前段落时，编辑更倾向现在完成时；时间线已经关闭时，则用一般过去时。",
+      "formTag": "书面/长句",
+      "note": "书面选择时态，看的是和现在有没有关系。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读完成时先抓住 have/has，再落到过去分词；有 yesterday 就立刻改回过去时。",
+    "diaryPrompts": [
+      "写一件你已经做完、并且现在还能看见结果的事。",
+      "写一件你昨天做了的事，故意用一般过去，不要用完成时。"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "week": 17,
+  "slug": "week-17",
+  "stage": 4,
+  "title": "强调句、倒装与省略（阅读和听力里常见的变体语序）",
+  "summary": "真实语料不总是主谓宾。强调、倒装和省略会改变语序，但骨架还在。",
+  "keywords": ["强调句", "倒装", "省略", "It is ... that", "Never"],
+  "rule": {
+    "whatItDoes": "帮你在阅读和听力里认出被挪动或被省掉的成分。",
+    "howItWorks": "强调用 It is/was ... that。否定词提前会引起倒装。并列或回答里可省略重复部分。",
+    "commonPitfall": "看到 Never / Only then 开头，不要按普通陈述去找主语位置。省略不是随便删，删掉的必须是可还原的重复信息。"
+  },
+  "sentences": [
+    {
+      "sentence": "It was the night clerk who found the missing ledger under the counter.",
+      "reading": "It was ... who 强调找到账本的人。",
+      "translation": "正是夜班前台在柜台下找到了丢失的账本。",
+      "formTag": "基础肯定",
+      "note": "强调句把焦点放到 the night clerk。"
+    },
+    {
+      "sentence": "Not until the fog lifted did the ferry leave the harbor.",
+      "reading": "Not until 提前，主句 did 倒装。",
+      "translation": "直到雾散，渡轮才离开港口。",
+      "formTag": "否定",
+      "note": "否定状语提前，助动词倒装到主语前。"
+    },
+    {
+      "sentence": "Was it the side door that they forgot to lock?",
+      "reading": "Was it ... that 强调疑问。",
+      "translation": "他们忘记锁的是侧门吗？",
+      "formTag": "疑问",
+      "note": "强调句疑问把 be 提前。"
+    },
+    {
+      "sentence": "Only after the inventory ended did she notice the empty shelf.",
+      "reading": "Only after 提前，did 倒装。",
+      "translation": "直到盘点结束，她才注意到那个空架子。",
+      "formTag": "人称/时态变换",
+      "note": "Only + 状语提前，同样触发倒装。"
+    },
+    {
+      "sentence": "Rarely do the night buses run on time during a storm.",
+      "reading": "Rarely 提前，do 倒装。",
+      "translation": "暴风雨期间，夜班公交很少准点。",
+      "formTag": "人称/时态变换",
+      "note": "频率否定词提前也会倒装。"
+    },
+    {
+      "sentence": "It was because the printer jammed that we postponed the handout, not because the speaker was late.",
+      "reading": "It was because ... that 强调原因。",
+      "translation": "我们推迟发讲义是因为打印机卡纸，而不是因为演讲者迟到。",
+      "formTag": "语法叠加",
+      "note": "叠上第 12 周 because，强调句锁定真正原因。"
+    },
+    {
+      "sentence": "She can read the old map, and so can her brother, though neither of them has walked the ridge.",
+      "reading": "so can 倒装省略；neither 否定。",
+      "translation": "她能看懂那张旧地图，她弟弟也能，尽管他们谁都没走过那道山脊。",
+      "formTag": "语法叠加",
+      "note": "叠上第 5 周 can，so + 助动词倒装表示“也一样”。"
+    },
+    {
+      "sentence": "Never seen anything like it. You coming, or staying?",
+      "reading": "Never seen 省略 I've；You coming 省略 are。",
+      "translation": "从没见过这样的。你是来，还是留下？",
+      "formTag": "口语高频",
+      "note": "口语大量省略主语和助动词，听力要能补回来。"
+    },
+    {
+      "sentence": "It was only when I reached home that I realized I had left my notebook on the train.",
+      "reading": "It was only when ... that 强调时间。",
+      "translation": "直到到家，我才意识到笔记本落在火车上了。",
+      "formTag": "日记第一人称",
+      "note": "日记可用强调句标出“直到那时才……”。"
+    },
+    {
+      "sentence": "In edited prose, inversion and ellipsis are licensed only when the missing or moved pieces remain recoverable from nearby sentences.",
+      "reading": "licensed only when；recoverable 表可还原。",
+      "translation": "在经过编辑的文章里，只有当被省略或被挪动的成分仍能从邻近句子还原时，倒装和省略才站得住。",
+      "formTag": "书面/长句",
+      "note": "书面变体语序的前提是读者还能找回骨架。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读倒装句时先还原成正常语序，再按原文节奏读出来。",
+    "diaryPrompts": [
+      "用 It was ... that 强调今天真正重要的一件事。",
+      "写一句口语省略，再把它还原成完整句。"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllWeekParams, getLanguage, getWeek, getWeeks } from '../../lib/data';
+import { languagePath, weekPath } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return getAllWeekParams().map((item) => ({
+    params: { lang: item.lang, week: item.week },
+    props: { weekNumber: item.weekNumber },
+  }));
+}
+
+const { lang } = Astro.params;
+const { weekNumber } = Astro.props;
+const language = getLanguage(lang!);
+const week = getWeek(language.id, weekNumber);
+const weeks = getWeeks(language.id);
+const stage = language.stages.find((item) => item.id === week.stage);
+const prev = week.week > 1 ? weekPath(language.id, week.week - 1) : languagePath(language.id);
+const next = week.week < weeks.length ? weekPath(language.id, week.week + 1) : languagePath(language.id);
+const storeKey = `${language.id}:${week.slug}`;
+---
+<BaseLayout title={`第 ${week.week} 周 · ${week.title}`} current={language.id} description={week.summary}>
+  <article class={`stage-${week.stage}`} data-study-page data-store-key={storeKey} data-speech-lang={language.speechLang}>
+    <section class="hero">
+      <p class="kicker">{language.nameZh} · 第 {week.week} / {language.weeks} 周 · {stage?.title}</p>
+      <h1>{week.title}</h1>
+      <p class="lead">{week.summary}</p>
+      <div class="chip-row">
+        {week.keywords.map((keyword) => <span class="chip">{keyword}</span>)}
+      </div>
+    </section>
+
+    <section class="rule-grid" aria-label="三句直觉规则">
+      <article class="rule-box">
+        <h2>它做什么</h2>
+        <p>{week.rule.whatItDoes}</p>
+      </article>
+      <article class="rule-box">
+        <h2>怎么运转</h2>
+        <p>{week.rule.howItWorks}</p>
+      </article>
+      <article class="rule-box">
+        <h2>常见坑</h2>
+        <p>{week.rule.commonPitfall}</p>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top:18px">
+      <div class="study-actions no-print">
+        <button type="button" data-toggle-translation aria-pressed="false">隐藏中文，自测</button>
+        <button type="button" data-toggle-reading aria-pressed="false">隐藏{language.readingLabel}</button>
+        <button type="button" class="primary" data-complete-week>标记本周完成</button>
+        <button type="button" onclick="window.print()">打印本周</button>
+      </div>
+      <p class="muted no-print" data-speech-status></p>
+
+      <div class="sentence-list">
+        {week.sentences.map((item, index) => (
+          <article class="sentence-card" data-sentence-card data-index={index}>
+            <div class="sentence-head">
+              <span class="form-tag" data-tag={item.formTag}>{index + 1} · {item.formTag}</span>
+              <button class="icon-btn no-print" type="button" data-speak={item.sentence} aria-label={`朗读第 ${index + 1} 句`}>朗读</button>
+            </div>
+            <p class="sentence-text">{item.sentence}</p>
+            <p class="reading" data-reading>{item.reading}</p>
+            <p class="translation" data-translation>{item.translation}</p>
+            <p class="note">{item.note}</p>
+            <label class="mastered no-print">
+              <input type="checkbox" data-mastered={index} />
+              这句已掌握
+            </label>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="scratchpad panel" style="margin-top:18px">
+      <h2>本周日记微输出</h2>
+      <p>{week.microOutput.shadowingTip}</p>
+      <ul>
+        {week.microOutput.diaryPrompts.map((prompt) => <li>{prompt}</li>)}
+      </ul>
+      <label for="diary-pad">草稿（自动保存在本机）</label>
+      <textarea id="diary-pad" data-diary-pad placeholder="用本周句型写 2–3 句自己的话…"></textarea>
+    </section>
+
+    <nav class="week-nav no-print" aria-label="周次导航">
+      <a class="btn" href={prev}>{week.week > 1 ? '上一周' : '返回路线图'}</a>
+      <a class="btn" href={next}>{week.week < weeks.length ? '下一周' : '返回路线图'}</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<script>
+  const STORE = 'grammar-skeleton';
+  const page = document.querySelector('[data-study-page]');
+  if (page) {
+    const key = page.getAttribute('data-store-key');
+    const speechLang = page.getAttribute('data-speech-lang') || 'en-US';
+    const progress = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
+    const state = progress[key] || { mastered: [], complete: false };
+
+    const translationBtn = document.querySelector('[data-toggle-translation]');
+    const readingBtn = document.querySelector('[data-toggle-reading]');
+    const completeBtn = document.querySelector('[data-complete-week]');
+    const status = document.querySelector('[data-speech-status]');
+    const diary = document.querySelector('[data-diary-pad]');
+
+    function save() {
+      const current = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
+      current[key] = state;
+      localStorage.setItem(`${STORE}:progress`, JSON.stringify(current));
+    }
+
+    document.querySelectorAll('[data-mastered]').forEach((input) => {
+      const index = Number(input.getAttribute('data-mastered'));
+      input.checked = state.mastered.includes(index);
+      input.addEventListener('change', () => {
+        state.mastered = input.checked
+          ? [...new Set([...state.mastered, index])]
+          : state.mastered.filter((item) => item !== index);
+        save();
+      });
+    });
+
+    translationBtn?.addEventListener('click', () => {
+      const hidden = translationBtn.getAttribute('aria-pressed') !== 'true';
+      translationBtn.setAttribute('aria-pressed', String(hidden));
+      translationBtn.textContent = hidden ? '显示中文' : '隐藏中文，自测';
+      document.querySelectorAll('[data-translation]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+    });
+
+    readingBtn?.addEventListener('click', () => {
+      const hidden = readingBtn.getAttribute('aria-pressed') !== 'true';
+      readingBtn.setAttribute('aria-pressed', String(hidden));
+      readingBtn.textContent = hidden ? `显示${readingBtn.dataset.label || '读音'}` : readingBtn.textContent.replace('显示', '隐藏');
+      document.querySelectorAll('[data-reading]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+    });
+    if (readingBtn) {
+      readingBtn.dataset.label = readingBtn.textContent.replace('隐藏', '');
+    }
+
+    completeBtn?.addEventListener('click', () => {
+      state.complete = !state.complete;
+      completeBtn.textContent = state.complete ? '本周已完成' : '标记本周完成';
+      save();
+    });
+    if (state.complete && completeBtn) completeBtn.textContent = '本周已完成';
+
+    if (diary) {
+      diary.value = localStorage.getItem(`${STORE}:diary:${key}`) || '';
+      diary.addEventListener('input', () => {
+        localStorage.setItem(`${STORE}:diary:${key}`, diary.value);
+      });
+    }
+
+    function speak(text) {
+      if (!window.speechSynthesis) {
+        if (status) status.textContent = '当前浏览器不支持语音朗读，请直接跟读文字。';
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = speechLang;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find((voice) => voice.lang === speechLang) || voices.find((voice) => voice.lang.startsWith(speechLang.slice(0, 2)));
+      if (match) utterance.voice = match;
+      if (!match && voices.length === 0 && status) {
+        status.textContent = '系统语音尚未就绪，仍会尝试朗读；若无声音，请检查浏览器语音设置。';
+      }
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.querySelectorAll('[data-speak]').forEach((button) => {
+      button.addEventListener('click', () => speak(button.getAttribute('data-speak') || ''));
+    });
+  }
+</script>

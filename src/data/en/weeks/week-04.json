@@ -1,0 +1,92 @@
+{
+  "week": 4,
+  "slug": "week-04",
+  "stage": 1,
+  "title": "高频介词的空间与时间逻辑（in / on / at / for / with / by 等）",
+  "summary": "介词不是死记搭配。in 看内部或较长时段，on 看表面或日子，at 看点，for 看持续或对象，by 看方式或期限。",
+  "keywords": ["in", "on", "at", "for", "with", "by"],
+  "rule": {
+    "whatItDoes": "把动作放到正确的空间点和时间点上，避免中式直译。",
+    "howItWorks": "先判断你在说“里面、表面、一个点、持续多久、和谁一起、靠什么方式”。",
+    "commonPitfall": "不要说 in Monday 或 arrive to the station。日期用 on，到达某地常用 at/in，交通工具表面用 on。"
+  },
+  "sentences": [
+    {
+      "sentence": "The spare blankets stay in the closet on the top shelf.",
+      "reading": "in the closet 在内部；on the top shelf 在表面上。",
+      "translation": "备用毯子放在壁橱最上层架子上。",
+      "formTag": "基础肯定",
+      "note": "同一句里 in 表内部，on 表接触面。"
+    },
+    {
+      "sentence": "I am not free at 7, because the clinic closes for lunch then.",
+      "reading": "at 7 是时间点；for lunch 是目的/用途。",
+      "translation": "我七点没空，因为诊所那时午休关门。",
+      "formTag": "否定",
+      "note": "钟点用 at，短暂用途用 for。"
+    },
+    {
+      "sentence": "Did you come by train, or did someone pick you up at the east gate?",
+      "reading": "by train 表方式；at the east gate 表地点点位。",
+      "translation": "你是坐火车来的，还是有人在东门接你？",
+      "formTag": "疑问",
+      "note": "交通方式用 by，具体门口用 at。"
+    },
+    {
+      "sentence": "On Friday she worked with a translator for three hours.",
+      "reading": "On Friday 日子；with 同伴；for three hours 持续。",
+      "translation": "周五她和一名译员一起工作了三个小时。",
+      "formTag": "人称/时态变换",
+      "note": "日子 on、同伴 with、时长 for 同时出现。"
+    },
+    {
+      "sentence": "The keys were left by the night guard in a bowl by the door.",
+      "reading": "by the night guard 是动作发出者；by the door 是位置靠近。",
+      "translation": "钥匙被夜班保安留在门边的碗里。",
+      "formTag": "人称/时态变换",
+      "note": "by 既可表“被谁”，也可表“在旁边”。"
+    },
+    {
+      "sentence": "We will meet at the museum on Sunday and stay for the late tour.",
+      "reading": "at 地点点位，on 日子，for 活动。",
+      "translation": "我们周日在博物馆见面，并留下参加晚场导览。",
+      "formTag": "语法叠加",
+      "note": "叠上第 2 周 will，把三个介词放进将来安排。"
+    },
+    {
+      "sentence": "A note on the fridge says the soup is for guests with nut allergies.",
+      "reading": "on the fridge；for guests；with nut allergies。",
+      "translation": "冰箱上的便条写着：这汤是给有坚果过敏的客人准备的。",
+      "formTag": "语法叠加",
+      "note": "叠上第 3 周冠词：the fridge / the soup / guests 零冠词泛指。"
+    },
+    {
+      "sentence": "I'm on the bus. Save me a seat by the window.",
+      "reading": "on the bus 在车上；by the window 靠窗。",
+      "translation": "我在公交上。给我留个靠窗的位子。",
+      "formTag": "口语高频",
+      "note": "口语报位置常用 on the bus / by the window。"
+    },
+    {
+      "sentence": "I stayed in the library until 9 and walked home with wet shoes.",
+      "reading": "in 内部空间；until 9 终点；with 伴随状态。",
+      "translation": "我在图书馆待到九点，然后穿着湿鞋走回家。",
+      "formTag": "日记第一人称",
+      "note": "日记用介词把地点、时间和伴随状态串起来。"
+    },
+    {
+      "sentence": "By the end of the quarter, the team had moved the archive from a rented room into the main office.",
+      "reading": "By the end 是期限；from ... into 是空间移动。",
+      "translation": "到季度末，团队已经把档案从租来的房间搬进了主办公室。",
+      "formTag": "书面/长句",
+      "note": "书面句用 by 标期限，用 from/into 标路径。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时把介词读轻，但不要吞掉；空间画面要先在脑子里出现。",
+    "diaryPrompts": [
+      "写你今天待过的两个地方，分别用 in / at / on。",
+      "写一件持续了一段时间的事，必须用 for。"
+    ]
+  }
+}

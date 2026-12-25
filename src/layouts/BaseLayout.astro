@@ -1,0 +1,47 @@
+---
+import { homePath, languagePath } from '../lib/paths';
+import { getLanguages } from '../lib/data';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+
+const { title, description = '英语 18 周、日语 20 周语法骨架自学站', current = '' } = Astro.props;
+const languages = getLanguages();
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header no-print">
+      <a class="brand" href={homePath()}>
+        <span class="brand-mark">骨</span>
+        <span>语法骨架</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href={homePath()} aria-current={current === 'home' ? 'page' : undefined}>首页</a>
+        {languages.map((language) => (
+          <a href={languagePath(language.id)} aria-current={current === language.id ? 'page' : undefined}>
+            {language.nameZh}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      每周一个核心语法现象，按表达功能由浅入深。进度只保存在本机浏览器。
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "week": 6,
+  "slug": "week-06",
+  "stage": 2,
+  "title": "进行时（正在发生与背景铺垫）",
+  "summary": "进行时不只是“正在”。它也用来铺背景：一件事进行中，另一件事插进来。",
+  "keywords": ["现在进行", "过去进行", "背景", "临时状态", "be + doing"],
+  "rule": {
+    "whatItDoes": "把动作放进正在展开的画面，而不是当成习惯或完成事实。",
+    "howItWorks": "用 be 的时态变化加上动词 -ing。现在进行看此刻或这段时间，过去进行常给过去故事铺背景。",
+    "commonPitfall": "状态动词如 know、want、belong 通常不用进行时。不要说 I am knowing the answer。"
+  },
+  "sentences": [
+    {
+      "sentence": "The interns are labeling boxes while the manager is checking the inventory list.",
+      "reading": "两个 are/is + -ing 同时展开。",
+      "translation": "实习生们正在给箱子贴标签，经理则在核对库存清单。",
+      "formTag": "基础肯定",
+      "note": "现在进行写眼前同时发生的两件事。"
+    },
+    {
+      "sentence": "I am not ignoring your message; I am waiting for the file to upload.",
+      "reading": "am not ignoring 否定进行；am waiting 解释原因。",
+      "translation": "我不是在无视你的消息；我在等文件上传完。",
+      "formTag": "否定",
+      "note": "进行时否定用来澄清“此刻并没有在做某事”。"
+    },
+    {
+      "sentence": "Were you standing outside when the alarm started?",
+      "reading": "Were 提前；standing 保持 -ing。",
+      "translation": "警报响起来的时候，你正站在外面吗？",
+      "formTag": "疑问",
+      "note": "过去进行疑问：Were + 主语 + doing。"
+    },
+    {
+      "sentence": "She usually takes the ferry, but this week she is staying with a friend downtown.",
+      "reading": "usually takes 习惯；this week is staying 临时安排。",
+      "translation": "她通常坐渡轮，但这周她暂住在市中心一个朋友那里。",
+      "formTag": "人称/时态变换",
+      "note": "进行时也可表阶段性临时状态，不只是眼前一秒。"
+    },
+    {
+      "sentence": "The kids were drawing on scrap paper when the power went out.",
+      "reading": "were drawing 背景；went out 插入的过去事件。",
+      "translation": "孩子们正在废纸上画画，这时停电了。",
+      "formTag": "人称/时态变换",
+      "note": "过去进行铺背景，一般过去写打断它的事件。"
+    },
+    {
+      "sentence": "We can leave as soon as the rain is easing, because the side street is flooding.",
+      "reading": "is easing / is flooding 都是正在变化。",
+      "translation": "雨势一开始减弱我们就能走，因为侧街正在积水。",
+      "formTag": "语法叠加",
+      "note": "叠上第 5 周 can，进行时描述正在变化的条件。"
+    },
+    {
+      "sentence": "He does not answer calls while he is driving through the tunnel.",
+      "reading": "does not answer 习惯否定；is driving 进行背景。",
+      "translation": "他开车穿过隧道时不接电话。",
+      "formTag": "语法叠加",
+      "note": "叠上第 2 周一般现在否定，while 引出进行背景。"
+    },
+    {
+      "sentence": "Hold on, I'm coming down. The elevator's acting weird again.",
+      "reading": "I'm coming；elevator's acting 口语缩约。",
+      "translation": "等一下，我马上下来。电梯又开始不对劲了。",
+      "formTag": "口语高频",
+      "note": "口语进行时常用缩约，描述正在发生的麻烦。"
+    },
+    {
+      "sentence": "I was rewriting the opening paragraph when my neighbor knocked with a package.",
+      "reading": "was rewriting 背景；knocked 插入。",
+      "translation": "我正在重写开头那段，邻居敲门送来一个包裹。",
+      "formTag": "日记第一人称",
+      "note": "日记叙事常用过去进行铺垫被打断的瞬间。"
+    },
+    {
+      "sentence": "In live reports, writers use the progressive to keep readers inside an unfolding scene rather than a finished summary.",
+      "reading": "use ... to keep 表目的；unfolding scene 对照 finished summary。",
+      "translation": "在现场报道里，作者用进行时把读者留在正在展开的场景中，而不是一份已经结束的摘要。",
+      "formTag": "书面/长句",
+      "note": "书面说明进行时的叙事功能：让场景保持打开。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读进行时时把 be 读轻，把 -ing 动作读清楚；背景句语速可稍慢。",
+    "diaryPrompts": [
+      "写你此刻正在做的事，以及旁边同时发生的另一件事。",
+      "写一次被打断的经历：先用过去进行铺背景。"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "week": 13,
+  "slug": "week-13",
+  "stage": 3,
+  "title": "名词性从句（把一整句话当主语或宾语用）",
+  "summary": "有时主语或宾语不是一个名词，而是一整件事。that / whether / what / how 可以把整句打包。",
+  "keywords": ["名词性从句", "that", "whether", "what", "宾语从句"],
+  "rule": {
+    "whatItDoes": "让你把“我知道什么、是否发生、问题是什么”整块放进句子。",
+    "howItWorks": "that 引出陈述内容；whether/if 引出是否；what/how/why 引出未知信息。从句内部保持陈述语序。",
+    "commonPitfall": "不要说 I don't know where is the station。从句里主语仍在动词前：where the station is。"
+  },
+  "sentences": [
+    {
+      "sentence": "The guide explained that the night market would move indoors if the wind rose.",
+      "reading": "that 从句作 explained 的宾语。",
+      "translation": "导游说明，如果起风，夜市会改到室内。",
+      "formTag": "基础肯定",
+      "note": "that 把一整句说明打包成宾语。"
+    },
+    {
+      "sentence": "I do not know whether the pharmacy still stocks that syrup.",
+      "reading": "whether 从句保持陈述语序。",
+      "translation": "我不知道那家药店是否还有那种糖浆。",
+      "formTag": "否定",
+      "note": "whether 引出不确定的是否问题。"
+    },
+    {
+      "sentence": "Can you tell me what the notice on the gate actually means?",
+      "reading": "what ... means 作 tell 的宾语，语序不倒装。",
+      "translation": "你能告诉我门上那则通知到底是什么意思吗？",
+      "formTag": "疑问",
+      "note": "间接疑问用陈述语序：what the notice means。"
+    },
+    {
+      "sentence": "What surprised the new volunteers was the silence inside the workshop.",
+      "reading": "What 从句作主语。",
+      "translation": "让新志愿者惊讶的是车间里的安静。",
+      "formTag": "人称/时态变换",
+      "note": "what 从句可以整块当主语。"
+    },
+    {
+      "sentence": "She asked how the old printer had survived three office moves.",
+      "reading": "how 从句作 asked 的宾语。",
+      "translation": "她问那台旧打印机是怎么熬过三次办公室搬迁的。",
+      "formTag": "人称/时态变换",
+      "note": "how 从句打包方式问题，主语换成 she。"
+    },
+    {
+      "sentence": "It is unclear whether the tickets that we reserved are still valid.",
+      "reading": "It 形式主语；whether 从句；that 定语从句。",
+      "translation": "我们预订的那些票是否仍然有效，目前还不清楚。",
+      "formTag": "语法叠加",
+      "note": "叠上第 10、11 周：it 形式主语 + whether + 定语从句。"
+    },
+    {
+      "sentence": "Although he promised that he would arrive before noon, nobody knew when the ferry would dock.",
+      "reading": "Although 让步；that 宾语；when 宾语从句。",
+      "translation": "尽管他保证中午前到，仍没人知道渡轮何时靠岸。",
+      "formTag": "语法叠加",
+      "note": "叠上第 12 周让步，名词性从句继续往后挂。"
+    },
+    {
+      "sentence": "Guess what? They said the show's been moved to Friday.",
+      "reading": "Guess what 口语；They said 后省略 that。",
+      "translation": "你猜怎么着？他们说演出改到周五了。",
+      "formTag": "口语高频",
+      "note": "口语转述常省略 that。"
+    },
+    {
+      "sentence": "I realized that I had packed the wrong charger, and I wondered whether the hotel sold adapters.",
+      "reading": "that / whether 两个宾语从句。",
+      "translation": "我意识到自己带错了充电器，并想知道酒店是否卖转接头。",
+      "formTag": "日记第一人称",
+      "note": "日记常用 realized that / wondered whether 写内心过程。"
+    },
+    {
+      "sentence": "Clear minutes record what was decided, who will act, and whether any question remains open after the meeting.",
+      "reading": "三个名词性从句并列作 record 的宾语。",
+      "translation": "清楚的会议纪要会记下决定了什么、谁去执行，以及会后是否还有问题未决。",
+      "formTag": "书面/长句",
+      "note": "书面纪要把多个从句并列成信息清单。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读间接疑问时保持陈述语序，不要把疑问倒装带进从句。",
+    "diaryPrompts": [
+      "写一件你今天意识到的事，用 I realized that。",
+      "写一个你还不确定的问题，用 I wonder whether。"
+    ]
+  }
+}

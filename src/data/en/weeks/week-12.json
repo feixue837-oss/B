@@ -1,0 +1,92 @@
+{
+  "week": 12,
+  "slug": "week-12",
+  "stage": 3,
+  "title": "状语从句（时间、因果、条件、让步的逻辑连接）",
+  "summary": "状语从句给主句加上时间、原因、条件和让步。连接词一换，逻辑就换。",
+  "keywords": ["when", "because", "if", "although", "while"],
+  "rule": {
+    "whatItDoes": "把两件事的逻辑关系说清楚，而不是只并列摆着。",
+    "howItWorks": "when/while 管时间，because 管原因，if 管条件，although 管让步。从句可前可后；在前时常加逗号。",
+    "commonPitfall": "不要 because 和 so 同时用。条件句谈将来时，if 从句通常用现在时，不用 will。"
+  },
+  "sentences": [
+    {
+      "sentence": "When the tide drops, the sandbar appears between the two piers.",
+      "reading": "When 从句在前，主句说结果。",
+      "translation": "潮水退下时，两座码头之间的沙洲就会露出来。",
+      "formTag": "基础肯定",
+      "note": "when 引出时间条件，主句给出现象。"
+    },
+    {
+      "sentence": "We did not start the hike because the fog had not lifted.",
+      "reading": "because 解释没有出发的原因。",
+      "translation": "我们没有开始徒步，因为雾还没散。",
+      "formTag": "否定",
+      "note": "because 从句给否定主句补原因。"
+    },
+    {
+      "sentence": "If the museum closes early, where will the tour group wait?",
+      "reading": "If 从句用现在时 closes；主句 will。",
+      "translation": "如果博物馆提前关门，旅行团要在哪里等？",
+      "formTag": "疑问",
+      "note": "真实条件句：if 用现在，主句用将来。"
+    },
+    {
+      "sentence": "Although she was tired, she stayed until the last box was labeled.",
+      "reading": "Although 让步；until 时间终点。",
+      "translation": "尽管她累了，她还是留到最后一个箱子贴完标签。",
+      "formTag": "人称/时态变换",
+      "note": "although 承认障碍，主句仍推进动作。"
+    },
+    {
+      "sentence": "While the soup simmered, he answered emails from the suppliers.",
+      "reading": "While 表同时进行。",
+      "translation": "汤在炖着的时候，他回复了供应商的邮件。",
+      "formTag": "人称/时态变换",
+      "note": "while 把两个过去动作放在同一时段。"
+    },
+    {
+      "sentence": "I will call you when I reach the station that has the blue clock.",
+      "reading": "when 从句不用 will；that 从句修饰 station。",
+      "translation": "我到了有蓝色时钟的那个车站就会给你打电话。",
+      "formTag": "语法叠加",
+      "note": "叠上第 11 周定语从句，时间从句仍用现在时。"
+    },
+    {
+      "sentence": "Although the tickets were sold out, there was a standby list at the side door.",
+      "reading": "Although 让步；were sold out 被动；there was 存在。",
+      "translation": "尽管票已售罄，侧门仍有一份候补名单。",
+      "formTag": "语法叠加",
+      "note": "叠上第 8、10 周：让步句里可同时出现被动和存在句。"
+    },
+    {
+      "sentence": "Text me if you're running late. I'll wait by the fountain.",
+      "reading": "if you're 口语条件；I'll 将来。",
+      "translation": "要是晚了就给我发消息。我在喷泉边等。",
+      "formTag": "口语高频",
+      "note": "口语条件句短、直接，主句给安排。"
+    },
+    {
+      "sentence": "I kept reading because the chapter finally made sense, although my eyes were burning.",
+      "reading": "because 原因；although 让步。",
+      "translation": "我继续读下去，因为这一章终于读懂了，尽管眼睛已经发酸。",
+      "formTag": "日记第一人称",
+      "note": "日记可用原因和让步同时解释自己为什么坚持。"
+    },
+    {
+      "sentence": "Policy notes become readable when writers mark the condition first and place the required action in the main clause.",
+      "reading": "when 时间/条件；and 连接两个写作动作。",
+      "translation": "当作者先标出条件、再把必须采取的行动放进主句时，规章说明就会变得好读。",
+      "formTag": "书面/长句",
+      "note": "书面逻辑：条件在前，要求在后。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时把连接词读清楚，因为它决定整句逻辑；if 从句不要提前加 will。",
+    "diaryPrompts": [
+      "写一件因为某个原因而改变的安排。",
+      "写一件虽然有困难、你仍然做完的事。"
+    ]
+  }
+}
