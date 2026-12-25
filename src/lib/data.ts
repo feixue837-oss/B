@@ -21,6 +21,7 @@ function unwrap<T>(mod: unknown): T {
 
 export function getLanguages(): LanguageMeta[] {
   return Object.entries(metaModules)
+    .filter(([path]) => /\/data\/[^/]+\/meta\.json$/.test(path))
     .map(([path, mod]) => {
       const parsed = languageMetaSchema.parse(unwrap(mod));
       const folder = langFromPath(path);
@@ -56,7 +57,23 @@ export function getWeeks(lang: string): WeekContent[] {
     if (week.week !== expected || week.slug !== weekSlug(expected)) {
       throw new Error(`${lang} week file mismatch at index ${index}`);
     }
+    if (lang === 'ja' && (!week.jlptLevel || !week.jlptFocus)) {
+      throw new Error(`${lang} week ${week.week} is missing jlptLevel or jlptFocus`);
+    }
   });
+
+  if (lang === 'ja') {
+    const tiers = language.jlpt?.tiers;
+    if (!tiers) {
+      throw new Error('Japanese meta.json is missing jlpt tiers');
+    }
+    const mapped = new Map(tiers.flatMap((tier) => tier.weeks.map((week) => [week, tier.id])));
+    weeks.forEach((week) => {
+      if (mapped.get(week.week) !== week.jlptLevel) {
+        throw new Error(`Japanese week ${week.week} jlptLevel does not match meta.json tiers`);
+      }
+    });
+  }
 
   return weeks;
 }

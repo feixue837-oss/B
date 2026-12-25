@@ -22,3 +22,7 @@ export function weekPath(lang: string, week: number): string {
 export function homePath(): string {
   return withBase('');
 }
+
+export function animePath(): string {
+  return withBase('ja/anime/');
+}

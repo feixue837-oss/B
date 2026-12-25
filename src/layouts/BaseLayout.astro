@@ -1,5 +1,5 @@
 ---
-import { homePath, languagePath } from '../lib/paths';
+import { animePath, homePath, languagePath } from '../lib/paths';
 import { getLanguages } from '../lib/data';
 import '../styles/global.css';
 
@@ -35,6 +35,7 @@ const languages = getLanguages();
             {language.nameZh}
           </a>
         ))}
+        <a href={animePath()} aria-current={current === 'ja-anime' ? 'page' : undefined}>动漫例句</a>
       </nav>
     </header>
     <main id="main">

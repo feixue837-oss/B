@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAnimeItems, getAnimeMeta, getAnimeSeries } from '../../lib/anime';
+import { languagePath, weekPath } from '../../lib/paths';
+
+const meta = getAnimeMeta();
+const series = getAnimeSeries();
+const items = getAnimeItems();
+const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
+---
+<BaseLayout title={`${meta.title} · 日语`} current="ja-anime" description={meta.intro}>
+  <section class="hero" data-anime-page data-speech-lang="ja-JP">
+    <p class="kicker">Japanese · Anime Context</p>
+    <h1>{meta.title}</h1>
+    <p class="lead">{meta.intro}</p>
+    <p class="callout-note">{meta.antiPitfallNote}</p>
+    <p class="toolbar">
+      <a class="btn" href={languagePath('ja')}>返回日语路线图</a>
+    </p>
+  </section>
+
+  <section class="series-grid" aria-label="三部作品">
+    {series.map((entry) => {
+      const info = seriesInfo.get(entry.id);
+      return (
+        <article class="panel" data-series-summary={entry.id}>
+          <p class="kicker">{entry.titleJa}</p>
+          <h2>{entry.title}</h2>
+          <p class="muted">{info?.description}</p>
+          <p><strong data-series-mastered={entry.id}>已掌握 0 / {entry.items.length}</strong></p>
+        </article>
+      );
+    })}
+  </section>
+
+  <div class="toolbar no-print" data-anime-toolbar>
+    <button type="button" class="chip is-active" data-series-filter="all">全部</button>
+    {series.map((entry) => (
+      <button type="button" class="chip" data-series-filter={entry.id}>{entry.title}</button>
+    ))}
+  </div>
+  <div class="toolbar no-print">
+    <button type="button" class="chip is-active" data-jlpt-filter="all">全部等级</button>
+    <button type="button" class="chip" data-jlpt-filter="N5">N5</button>
+    <button type="button" class="chip" data-jlpt-filter="N4">N4</button>
+    <button type="button" class="chip" data-jlpt-filter="N3">N3</button>
+    <label class="sr-only" for="anime-search">搜索例句</label>
+    <input id="anime-search" type="search" placeholder="搜索语法、场景、句子或翻译…" data-anime-search />
+  </div>
+  <div class="study-actions no-print">
+    <button type="button" data-toggle-translation aria-pressed="false">隐藏中文，自测</button>
+    <button type="button" data-toggle-reading aria-pressed="false">隐藏假名注音</button>
+  </div>
+  <p class="muted no-print" data-speech-status></p>
+  <p class="muted" data-anime-count>显示 {items.length} / {items.length} 张对照卡</p>
+
+  <div class="anime-list">
+    {items.map((item) => {
+      const haystack = [
+        item.seriesTitle,
+        item.sceneTag,
+        item.jlptLevel,
+        item.grammarPoint,
+        item.animeSentence,
+        item.animeTranslation,
+        item.dailySentence,
+        item.dailyTranslation,
+        item.toneNote,
+      ].join(' ').toLowerCase();
+      return (
+        <article
+          class="anime-card"
+          data-anime-card
+          data-series={item.seriesId}
+          data-jlpt={item.jlptLevel}
+          data-search={haystack}
+          data-item-id={item.id}
+        >
+          <div class="anime-block anime-register">
+            <div class="sentence-head">
+              <div class="chip-row">
+                <span class="chip">{item.seriesTitle}</span>
+                <span class="chip">{item.sceneTag}</span>
+                <span class={`jlpt-badge jlpt-${item.jlptLevel.toLowerCase()}`}>JLPT {item.jlptLevel}</span>
+                <a class="chip" href={weekPath('ja', item.relatedWeek)}>第 {item.relatedWeek} 周 · {item.grammarPoint}</a>
+              </div>
+              <button class="icon-btn no-print" type="button" data-speak={item.animeSentence} aria-label="朗读动漫语境句">朗读</button>
+            </div>
+            <p class="kicker">动漫语境版</p>
+            <p class="sentence-text">{item.animeSentence}</p>
+            <p class="reading" data-reading>{item.animeReading}</p>
+            <p class="translation" data-translation>{item.animeTranslation}</p>
+            <p class="note">{item.toneNote}</p>
+          </div>
+          <div class="anime-block daily-register">
+            <div class="sentence-head">
+              <p class="kicker">现实日常对照版</p>
+              <button class="icon-btn no-print" type="button" data-speak={item.dailySentence} aria-label="朗读现实日常句">朗读</button>
+            </div>
+            <p class="sentence-text">{item.dailySentence}</p>
+            <p class="reading" data-reading>{item.dailyReading}</p>
+            <p class="translation" data-translation>{item.dailyTranslation}</p>
+          </div>
+          <label class="mastered no-print">
+            <input type="checkbox" data-anime-mastered={item.id} />
+            已掌握
+          </label>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<script>
+  const STORE = 'grammar-skeleton';
+  const MASTER_KEY = `${STORE}:anime-mastered`;
+  const page = document.querySelector('[data-anime-page]');
+  const cards = [...document.querySelectorAll('[data-anime-card]')];
+  const search = document.querySelector('[data-anime-search]');
+  const countLabel = document.querySelector('[data-anime-count]');
+  const status = document.querySelector('[data-speech-status]');
+  const speechLang = page?.getAttribute('data-speech-lang') || 'ja-JP';
+  let seriesFilter = 'all';
+  let jlptFilter = 'all';
+
+  function readMastered() {
+    try {
+      return JSON.parse(localStorage.getItem(MASTER_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function applyFilters() {
+    const query = (search?.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchSeries = seriesFilter === 'all' || card.getAttribute('data-series') === seriesFilter;
+      const matchJlpt = jlptFilter === 'all' || card.getAttribute('data-jlpt') === jlptFilter;
+      const matchQuery = !query || (card.getAttribute('data-search') || '').includes(query);
+      const show = matchSeries && matchJlpt && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+    if (countLabel) countLabel.textContent = `显示 ${visible} / ${cards.length} 张对照卡`;
+  }
+
+  function updateMasteredCounts() {
+    const mastered = readMastered();
+    document.querySelectorAll('[data-series-summary]').forEach((panel) => {
+      const seriesId = panel.getAttribute('data-series-summary');
+      const seriesCards = cards.filter((card) => card.getAttribute('data-series') === seriesId);
+      const done = seriesCards.filter((card) => mastered[card.getAttribute('data-item-id')]).length;
+      const label = panel.querySelector(`[data-series-mastered="${seriesId}"]`);
+      if (label) label.textContent = `已掌握 ${done} / ${seriesCards.length}`;
+    });
+  }
+
+  document.querySelectorAll('[data-series-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      seriesFilter = button.getAttribute('data-series-filter') || 'all';
+      document.querySelectorAll('[data-series-filter]').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+      });
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('[data-jlpt-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      jlptFilter = button.getAttribute('data-jlpt-filter') || 'all';
+      document.querySelectorAll('[data-jlpt-filter]').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+      });
+      applyFilters();
+    });
+  });
+
+  search?.addEventListener('input', applyFilters);
+
+  const translationBtn = document.querySelector('[data-toggle-translation]');
+  const readingBtn = document.querySelector('[data-toggle-reading]');
+
+  translationBtn?.addEventListener('click', () => {
+    const hidden = translationBtn.getAttribute('aria-pressed') !== 'true';
+    translationBtn.setAttribute('aria-pressed', String(hidden));
+    translationBtn.textContent = hidden ? '显示中文' : '隐藏中文，自测';
+    document.querySelectorAll('[data-translation]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+  });
+
+  readingBtn?.addEventListener('click', () => {
+    const hidden = readingBtn.getAttribute('aria-pressed') !== 'true';
+    readingBtn.setAttribute('aria-pressed', String(hidden));
+    readingBtn.textContent = hidden ? '显示假名注音' : '隐藏假名注音';
+    document.querySelectorAll('[data-reading]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+  });
+
+  const mastered = readMastered();
+  document.querySelectorAll('[data-anime-mastered]').forEach((input) => {
+    const id = input.getAttribute('data-anime-mastered');
+    input.checked = Boolean(mastered[id]);
+    input.addEventListener('change', () => {
+      const current = readMastered();
+      if (input.checked) current[id] = true;
+      else delete current[id];
+      localStorage.setItem(MASTER_KEY, JSON.stringify(current));
+      updateMasteredCounts();
+    });
+  });
+  updateMasteredCounts();
+
+  function speak(text) {
+    if (!window.speechSynthesis) {
+      if (status) status.textContent = '当前浏览器不支持语音朗读，请直接跟读文字。';
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = speechLang;
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find((voice) => voice.lang === speechLang) || voices.find((voice) => voice.lang.startsWith('ja'));
+    if (match) utterance.voice = match;
+    if (!match && voices.length === 0 && status) {
+      status.textContent = '系统语音尚未就绪，仍会尝试朗读；若无声音，请检查浏览器语音设置。';
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }
+
+  document.querySelectorAll('[data-speak]').forEach((button) => {
+    button.addEventListener('click', () => speak(button.getAttribute('data-speak') || ''));
+  });
+</script>

@@ -34,10 +34,14 @@ const sentenceSchema = z.object({
   note: z.string().min(4),
 });
 
+const JLPT_LEVELS = ['N5', 'N4', 'N3'];
+
 const weekSchema = z.object({
   week: z.number().int().positive(),
   slug: z.string().regex(/^week-\d{2}$/),
   stage: z.number().int().min(1).max(4),
+  jlptLevel: z.enum(JLPT_LEVELS).optional(),
+  jlptFocus: z.string().min(8).optional(),
   title: z.string().min(4),
   summary: z.string().min(8),
   keywords: z.array(z.string().min(1)).min(3),
@@ -67,6 +71,52 @@ const languageMetaSchema = z.object({
     weeks: z.array(z.number().int().positive()).min(1),
     summary: z.string().min(8),
   })).length(4),
+  jlpt: z.object({
+    studyTip: z.string().min(8),
+    n5Callout: z.string().min(8),
+    tiers: z.array(z.object({
+      id: z.enum(JLPT_LEVELS),
+      title: z.string().min(2),
+      weeks: z.array(z.number().int().positive()).min(1),
+      goal: z.string().min(8),
+      studyTip: z.string().min(8),
+    })).length(3),
+  }).optional(),
+});
+
+const animeMetaSchema = z.object({
+  title: z.string().min(4),
+  intro: z.string().min(8),
+  antiPitfallNote: z.string().min(8),
+  series: z.array(z.object({
+    id: z.enum(['conan', 'wuthering-waves', 'guilty-crown']),
+    title: z.string().min(2),
+    titleJa: z.string().min(2),
+    focus: z.string().min(4),
+    description: z.string().min(8),
+  })).length(3),
+});
+
+const animeItemSchema = z.object({
+  id: z.string().min(3),
+  sceneTag: z.string().min(2),
+  jlptLevel: z.enum(JLPT_LEVELS),
+  relatedWeek: z.number().int().min(1).max(20),
+  grammarPoint: z.string().min(2),
+  animeSentence: z.string().min(4),
+  animeReading: z.string().min(2),
+  animeTranslation: z.string().min(2),
+  toneNote: z.string().min(4),
+  dailySentence: z.string().min(4),
+  dailyReading: z.string().min(2),
+  dailyTranslation: z.string().min(2),
+});
+
+const animeSeriesSchema = z.object({
+  id: z.enum(['conan', 'wuthering-waves', 'guilty-crown']),
+  title: z.string().min(2),
+  titleJa: z.string().min(2),
+  items: z.array(animeItemSchema).min(12).max(15),
 });
 
 const dataRoot = join(process.cwd(), 'src/data');
@@ -86,12 +136,22 @@ for (const language of languages) {
     errors.push(`${lang}: expected ${meta.weeks} week files, found ${files.length}`);
   }
 
+  const jaWeeks = [];
   files.forEach((file, index) => {
     const week = weekSchema.parse(JSON.parse(readFileSync(join(weekDir, file), 'utf8')));
     const expectedWeek = index + 1;
     const expectedSlug = `week-${String(expectedWeek).padStart(2, '0')}`;
     if (file !== `${expectedSlug}.json` || week.week !== expectedWeek || week.slug !== expectedSlug) {
       errors.push(`${lang}/${file}: week numbering mismatch`);
+    }
+    if (lang === 'ja') {
+      if (!week.jlptLevel || !JLPT_LEVELS.includes(week.jlptLevel)) {
+        errors.push(`${lang}/${file}: missing or invalid jlptLevel`);
+      }
+      if (!week.jlptFocus) {
+        errors.push(`${lang}/${file}: missing jlptFocus`);
+      }
+      jaWeeks.push(week);
     }
     week.sentences.forEach((sentence, sentenceIndex) => {
       if (sentence.formTag !== EXPECTED_FORM_TAGS[sentenceIndex]) {
@@ -103,14 +163,66 @@ for (const language of languages) {
     weekCount += 1;
     sentenceCount += week.sentences.length;
   });
+
+  if (lang === 'ja') {
+    if (!meta.jlpt) {
+      errors.push('ja: meta.json is missing jlpt tiers');
+    } else {
+      const mapped = new Map(meta.jlpt.tiers.flatMap((tier) => tier.weeks.map((week) => [week, tier.id])));
+      jaWeeks.forEach((week) => {
+        if (mapped.get(week.week) !== week.jlptLevel) {
+          errors.push(`ja/week-${String(week.week).padStart(2, '0')}.json: jlptLevel does not match meta.json tiers`);
+        }
+      });
+      const covered = [...mapped.keys()].sort((a, b) => a - b);
+      if (covered.length !== 20 || covered.some((week, index) => week !== index + 1)) {
+        errors.push('ja: jlpt tiers must cover weeks 1-20 exactly once');
+      }
+    }
+  }
 }
 
 if (weekCount !== 38) errors.push(`expected 38 weeks, found ${weekCount}`);
 if (sentenceCount !== 380) errors.push(`expected 380 sentences, found ${sentenceCount}`);
+
+const animeDir = join(dataRoot, 'ja', 'anime');
+let animeItemCount = 0;
+try {
+  const animeMeta = animeMetaSchema.parse(JSON.parse(readFileSync(join(animeDir, 'meta.json'), 'utf8')));
+  const seriesFiles = ['conan.json', 'wuthering-waves.json', 'guilty-crown.json'];
+  const seenIds = new Set();
+  for (const file of seriesFiles) {
+    const series = animeSeriesSchema.parse(JSON.parse(readFileSync(join(animeDir, file), 'utf8')));
+    const expectedId = file.replace(/\.json$/, '');
+    if (series.id !== expectedId) errors.push(`ja/anime/${file}: series id mismatch`);
+    const metaSeries = animeMeta.series.find((item) => item.id === series.id);
+    if (!metaSeries) errors.push(`ja/anime/meta.json: missing series ${series.id}`);
+    series.items.forEach((item) => {
+      if (seenIds.has(item.id)) errors.push(`ja/anime/${file}: duplicate id ${item.id}`);
+      seenIds.add(item.id);
+      if (!item.animeSentence.trim() || !item.dailySentence.trim()) {
+        errors.push(`ja/anime/${file} ${item.id}: empty sentence`);
+      }
+      if (!item.animeReading.trim() || !item.dailyReading.trim()) {
+        errors.push(`ja/anime/${file} ${item.id}: empty reading`);
+      }
+      if (!item.animeTranslation.trim() || !item.dailyTranslation.trim()) {
+        errors.push(`ja/anime/${file} ${item.id}: empty translation`);
+      }
+    });
+    animeItemCount += series.items.length;
+  }
+} catch (error) {
+  errors.push(`ja/anime: ${error instanceof Error ? error.message : String(error)}`);
+}
+
+if (animeItemCount < 36 || animeItemCount > 45) {
+  errors.push(`expected 36-45 anime comparison cards, found ${animeItemCount}`);
+}
 
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
 
-console.log(`Validated ${languages.length} languages, ${weekCount} weeks, ${sentenceCount} sentences.`);
+console.log(`Validated ${languages.length} languages, ${weekCount} weeks, ${sentenceCount} sentences, ${animeItemCount} anime cards.`);

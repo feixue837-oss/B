@@ -32,10 +32,14 @@ export const sentenceSchema = z.object({
   note: z.string().min(4),
 });
 
+export const JLPT_LEVELS = ['N5', 'N4', 'N3'] as const;
+
 export const weekSchema = z.object({
   week: z.number().int().positive(),
   slug: z.string().regex(/^week-\d{2}$/),
   stage: z.number().int().min(1).max(4),
+  jlptLevel: z.enum(JLPT_LEVELS).optional(),
+  jlptFocus: z.string().min(8).optional(),
   title: z.string().min(4),
   summary: z.string().min(8),
   keywords: z.array(z.string().min(1)).min(3),
@@ -58,6 +62,14 @@ export const stageSchema = z.object({
   summary: z.string().min(8),
 });
 
+export const jlptTierSchema = z.object({
+  id: z.enum(JLPT_LEVELS),
+  title: z.string().min(2),
+  weeks: z.array(z.number().int().positive()).min(1),
+  goal: z.string().min(8),
+  studyTip: z.string().min(8),
+});
+
 export const languageMetaSchema = z.object({
   id: z.string().regex(/^[a-z]{2}$/),
   name: z.string().min(2),
@@ -67,9 +79,62 @@ export const languageMetaSchema = z.object({
   speechLang: z.string().min(2),
   readingLabel: z.string().min(1),
   stages: z.array(stageSchema).length(4),
+  jlpt: z
+    .object({
+      studyTip: z.string().min(8),
+      n5Callout: z.string().min(8),
+      tiers: z.array(jlptTierSchema).length(3),
+    })
+    .optional(),
+});
+
+export const animeSeriesIdSchema = z.enum(['conan', 'wuthering-waves', 'guilty-crown']);
+
+export const animeItemSchema = z.object({
+  id: z.string().min(3),
+  sceneTag: z.string().min(2),
+  jlptLevel: z.enum(JLPT_LEVELS),
+  relatedWeek: z.number().int().min(1).max(20),
+  grammarPoint: z.string().min(2),
+  animeSentence: z.string().min(4),
+  animeReading: z.string().min(2),
+  animeTranslation: z.string().min(2),
+  toneNote: z.string().min(4),
+  dailySentence: z.string().min(4),
+  dailyReading: z.string().min(2),
+  dailyTranslation: z.string().min(2),
+});
+
+export const animeSeriesSchema = z.object({
+  id: animeSeriesIdSchema,
+  title: z.string().min(2),
+  titleJa: z.string().min(2),
+  items: z.array(animeItemSchema).min(12).max(15),
+});
+
+export const animeMetaSchema = z.object({
+  title: z.string().min(4),
+  intro: z.string().min(8),
+  antiPitfallNote: z.string().min(8),
+  series: z
+    .array(
+      z.object({
+        id: animeSeriesIdSchema,
+        title: z.string().min(2),
+        titleJa: z.string().min(2),
+        focus: z.string().min(4),
+        description: z.string().min(8),
+      }),
+    )
+    .length(3),
 });
 
 export type Sentence = z.infer<typeof sentenceSchema>;
 export type WeekContent = z.infer<typeof weekSchema>;
 export type LanguageMeta = z.infer<typeof languageMetaSchema>;
 export type Stage = z.infer<typeof stageSchema>;
+export type JlptLevel = (typeof JLPT_LEVELS)[number];
+export type JlptTier = z.infer<typeof jlptTierSchema>;
+export type AnimeItem = z.infer<typeof animeItemSchema>;
+export type AnimeSeries = z.infer<typeof animeSeriesSchema>;
+export type AnimeMeta = z.infer<typeof animeMetaSchema>;

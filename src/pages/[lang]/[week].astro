@@ -24,6 +24,12 @@ const storeKey = `${language.id}:${week.slug}`;
   <article class={`stage-${week.stage}`} data-study-page data-store-key={storeKey} data-speech-lang={language.speechLang}>
     <section class="hero">
       <p class="kicker">{language.nameZh} · 第 {week.week} / {language.weeks} 周 · {stage?.title}</p>
+      {week.jlptLevel && (
+        <p class="jlpt-meta">
+          <span class={`jlpt-badge jlpt-${week.jlptLevel.toLowerCase()}`}>JLPT {week.jlptLevel}</span>
+          {week.jlptFocus && <span class="muted">{week.jlptFocus}</span>}
+        </p>
+      )}
       <h1>{week.title}</h1>
       <p class="lead">{week.summary}</p>
       <div class="chip-row">
@@ -99,7 +105,12 @@ const storeKey = `${language.id}:${week.slug}`;
     const key = page.getAttribute('data-store-key');
     const speechLang = page.getAttribute('data-speech-lang') || 'en-US';
     const progress = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
-    const state = progress[key] || { mastered: [], complete: false };
+    const saved = progress[key] || {};
+    const state = {
+      ...saved,
+      mastered: Array.isArray(saved.mastered) ? saved.mastered : [],
+      complete: Boolean(saved.complete),
+    };
 
     const translationBtn = document.querySelector('[data-toggle-translation]');
     const readingBtn = document.querySelector('[data-toggle-reading]');
