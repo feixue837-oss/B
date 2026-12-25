@@ -22,6 +22,10 @@ npm run preview
 - 三条并行轨道：精读骨架、砸听、泛读；外加跟读和日记微输出。
 - 进度、掌握勾选、习惯打卡和日记草稿都存在浏览器 `localStorage`，不会上传。
 
+## 课程文档
+
+排序依据、参考书目和公开指南见 [CURRICULUM-RATIONALE.md](CURRICULUM-RATIONALE.md)。
+
 ## 解耦数据
 
 语言元数据和每周内容都是独立 JSON：
