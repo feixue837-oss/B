@@ -1,0 +1,41 @@
+---
+import type { JaToken } from '../lib/tokens';
+
+interface Props {
+  text: string;
+  tokens: JaToken[];
+}
+
+const { text, tokens } = Astro.props;
+---
+<div class="ja-sentence" data-ja-sentence>
+  <p class="sentence-text plain-sentence">{text}</p>
+  <p class="sentence-text segmented-sentence" data-segmented-sentence>
+    {tokens.map((token) => (
+      token.kind === 'punct' ? (
+        <span class="ja-punct">{token.surface}</span>
+      ) : (
+        <button
+          type="button"
+          class={`ja-token kind-${token.kind}`}
+          data-ja-token
+          data-surface={token.surface}
+          data-token-reading={token.reading}
+          data-gloss={token.gloss}
+          data-role={token.role}
+          data-base={token.base}
+          aria-label={`${token.surface}，${token.gloss}`}
+        >
+          {token.ruby ? (
+            <ruby>
+              {token.surface}
+              <rt data-ruby>{token.reading}</rt>
+            </ruby>
+          ) : (
+            token.surface
+          )}
+        </button>
+      )
+    ))}
+  </p>
+</div>

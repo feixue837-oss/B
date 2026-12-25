@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAnimeWeekCoverage } from '../../lib/anime';
 import { getLanguage, getLanguages, getWeeks } from '../../lib/data';
 import { animePath, weekPath } from '../../lib/paths';
 
@@ -12,6 +13,7 @@ const language = getLanguage(lang!);
 const weeks = getWeeks(language.id);
 const isJapanese = language.id === 'ja';
 const jlpt = language.jlpt;
+const animeCoverage = isJapanese ? getAnimeWeekCoverage() : new Map();
 ---
 <BaseLayout title={`${language.nameZh}语法骨架 · ${language.weeks} 周`} current={language.id}>
   <section class="hero">
@@ -19,7 +21,7 @@ const jlpt = language.jlpt;
     <h1>{language.nameZh}语法骨架</h1>
     <p class="lead">
       {isJapanese
-        ? '两套视图并存：功能主线按表达需要推进，JLPT 视图按 N5 → N4 → N3 核对考试覆盖。完成进度共用同一份本机记录。'
+        ? '两套视图并存：功能主线按表达需要推进，JLPT 视图按 N5 → N4 → N3 核对考试覆盖。每周都附带动漫语境对照，完成进度共用同一份本机记录。'
         : '按四个阶段推进。可用阶段筛选、关键词搜索，并勾选已完成的周次。'}
     </p>
     {isJapanese && (
@@ -61,7 +63,8 @@ const jlpt = language.jlpt;
     <div class="week-list" data-week-list>
       {weeks.map((week) => {
         const stage = language.stages.find((item) => item.id === week.stage);
-        const haystack = [week.title, week.summary, week.jlptLevel ?? '', week.jlptFocus ?? '', ...week.keywords, stage?.title ?? ''].join(' ').toLowerCase();
+        const anime = animeCoverage.get(week.week);
+        const haystack = [week.title, week.summary, week.jlptLevel ?? '', week.jlptFocus ?? '', ...week.keywords, stage?.title ?? '', anime ? `动漫 ${anime.seriesTitles.join(' ')}` : ''].join(' ').toLowerCase();
         return (
           <article
             class={`week-card stage-${week.stage}`}
@@ -77,6 +80,10 @@ const jlpt = language.jlpt;
               <p class="muted">{week.summary}</p>
               <div class="chip-row">
                 {week.jlptLevel && <span class={`jlpt-badge jlpt-${week.jlptLevel.toLowerCase()}`}>JLPT {week.jlptLevel}</span>}
+                {anime && anime.count > 0 && (
+                  <span class="chip anime-chip">动漫对照 {anime.count} 例</span>
+                )}
+                {anime?.seriesTitles.map((title) => <span class="chip anime-chip">{title}</span>)}
                 {week.keywords.map((keyword) => <span class="chip">{keyword}</span>)}
               </div>
             </div>
@@ -113,7 +120,9 @@ const jlpt = language.jlpt;
           <p><strong data-jlpt-progress-label={tier.id}>已完成 0 / {tier.weeks.length} 周</strong></p>
           <div class="progress" aria-hidden="true"><span data-jlpt-progress-bar={tier.id}></span></div>
           <div class="week-list" style="margin-top:14px">
-            {weeks.filter((week) => week.jlptLevel === tier.id).map((week) => (
+            {weeks.filter((week) => week.jlptLevel === tier.id).map((week) => {
+              const anime = animeCoverage.get(week.week);
+              return (
               <article
                 class={`week-card stage-${week.stage}`}
                 data-jlpt-week-card
@@ -128,13 +137,20 @@ const jlpt = language.jlpt;
                   </p>
                   <h3><a href={weekPath(language.id, week.week)}>{week.title}</a></h3>
                   <p class="muted">{week.jlptFocus}</p>
+                  {anime && anime.count > 0 && (
+                    <div class="chip-row">
+                      <span class="chip anime-chip">动漫对照 {anime.count} 例</span>
+                      {anime.seriesTitles.map((title) => <span class="chip anime-chip">{title}</span>)}
+                    </div>
+                  )}
                 </div>
                 <label class="mastered no-print">
                   <input type="checkbox" data-week-complete />
                   完成
                 </label>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       ))}

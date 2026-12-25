@@ -12,10 +12,14 @@
     "build": "node scripts/validate-content.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "validate": "node scripts/validate-content.mjs"
+    "validate": "node scripts/validate-content.mjs",
+    "generate:tokens": "node scripts/generate-ja-tokens.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2",
     "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "kuromoji": "^0.1.2"
   }
 }

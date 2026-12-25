@@ -1,0 +1,21 @@
+---
+---
+<script is:inline>
+  try {
+    if (localStorage.getItem('grammar-skeleton:ja-beginner-seg') !== '0') {
+      document.documentElement.classList.add('beginner-seg');
+    }
+  } catch {}
+</script>
+<button type="button" data-toggle-segmentation aria-pressed="true">初学分词：开</button>
+<span class="seg-legend no-print" data-seg-legend>
+  <span class="legend-item"><i class="swatch particle"></i>助词</span>
+  <span class="legend-item"><i class="swatch grammar"></i>核心语法</span>
+</span>
+<div class="token-popover no-print" data-token-popover hidden>
+  <p class="token-popover-word" data-pop-surface></p>
+  <p><span class="muted">读音</span> <span data-pop-reading></span></p>
+  <p><span class="muted">意思</span> <span data-pop-gloss></span></p>
+  <p><span class="muted">类别</span> <span data-pop-role></span></p>
+  <p data-pop-base-row><span class="muted">原形</span> <span data-pop-base></span></p>
+</div>

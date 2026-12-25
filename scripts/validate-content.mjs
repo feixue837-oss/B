@@ -103,6 +103,10 @@ const animeItemSchema = z.object({
   jlptLevel: z.enum(JLPT_LEVELS),
   relatedWeek: z.number().int().min(1).max(20),
   grammarPoint: z.string().min(2),
+  sourceType: z.enum(['canonical', 'context']),
+  character: z.string().min(2),
+  episodeOrChapter: z.string().min(2).optional(),
+  scene: z.string().min(4),
   animeSentence: z.string().min(4),
   animeReading: z.string().min(2),
   animeTranslation: z.string().min(2),
@@ -110,13 +114,28 @@ const animeItemSchema = z.object({
   dailySentence: z.string().min(4),
   dailyReading: z.string().min(2),
   dailyTranslation: z.string().min(2),
+}).superRefine((item, ctx) => {
+  if (item.sourceType === 'canonical' && !item.episodeOrChapter?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${item.id}: canonical cards require episodeOrChapter`,
+      path: ['episodeOrChapter'],
+    });
+  }
+  if (item.sourceType === 'context' && item.episodeOrChapter?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${item.id}: context cards must omit episodeOrChapter`,
+      path: ['episodeOrChapter'],
+    });
+  }
 });
 
 const animeSeriesSchema = z.object({
   id: z.enum(['conan', 'wuthering-waves', 'guilty-crown']),
   title: z.string().min(2),
   titleJa: z.string().min(2),
-  items: z.array(animeItemSchema).min(12).max(15),
+  items: z.array(animeItemSchema).min(12).max(24),
 });
 
 const dataRoot = join(process.cwd(), 'src/data');
@@ -191,6 +210,7 @@ try {
   const animeMeta = animeMetaSchema.parse(JSON.parse(readFileSync(join(animeDir, 'meta.json'), 'utf8')));
   const seriesFiles = ['conan.json', 'wuthering-waves.json', 'guilty-crown.json'];
   const seenIds = new Set();
+  const weekCounts = Array.from({ length: 20 }, () => 0);
   for (const file of seriesFiles) {
     const series = animeSeriesSchema.parse(JSON.parse(readFileSync(join(animeDir, file), 'utf8')));
     const expectedId = file.replace(/\.json$/, '');
@@ -209,15 +229,86 @@ try {
       if (!item.animeTranslation.trim() || !item.dailyTranslation.trim()) {
         errors.push(`ja/anime/${file} ${item.id}: empty translation`);
       }
+      weekCounts[item.relatedWeek - 1] += 1;
     });
     animeItemCount += series.items.length;
   }
+  weekCounts.forEach((count, index) => {
+    if (count < 2) {
+      errors.push(`ja/anime: week ${index + 1} needs at least 2 anime cards, found ${count}`);
+    }
+  });
 } catch (error) {
   errors.push(`ja/anime: ${error instanceof Error ? error.message : String(error)}`);
 }
 
-if (animeItemCount < 36 || animeItemCount > 45) {
-  errors.push(`expected 36-45 anime comparison cards, found ${animeItemCount}`);
+if (animeItemCount < 40 || animeItemCount > 72) {
+  errors.push(`expected 40-72 anime comparison cards, found ${animeItemCount}`);
+}
+
+const tokenKinds = new Set(['plain', 'particle', 'grammar', 'punct']);
+
+function validateTokens(label, sentence, tokens) {
+  if (!Array.isArray(tokens) || tokens.length === 0) {
+    errors.push(`${label}: missing tokens`);
+    return;
+  }
+  const joined = tokens.map((token) => token.surface).join('');
+  if (joined !== sentence) {
+    errors.push(`${label}: token surfaces do not match sentence`);
+  }
+  tokens.forEach((token, index) => {
+    if (!token.surface) errors.push(`${label} token ${index + 1}: empty surface`);
+    if (!token.reading) errors.push(`${label} token ${index + 1}: empty reading`);
+    if (!token.base) errors.push(`${label} token ${index + 1}: empty base`);
+    if (!token.role) errors.push(`${label} token ${index + 1}: empty role`);
+    if (!tokenKinds.has(token.kind)) errors.push(`${label} token ${index + 1}: invalid kind`);
+    if (token.kind !== 'punct' && !String(token.gloss || '').trim()) {
+      errors.push(`${label} token ${index + 1}: missing gloss for ${token.surface}`);
+    }
+    if (token.ruby && !/[\u4e00-\u9fff々]/.test(token.surface)) {
+      errors.push(`${label} token ${index + 1}: ruby marked on non-kanji ${token.surface}`);
+    }
+  });
+}
+
+try {
+  const jaWeekDir = join(dataRoot, 'ja', 'weeks');
+  const tokenWeekDir = join(dataRoot, 'ja', 'tokens', 'weeks');
+  for (const file of readdirSync(jaWeekDir).filter((name) => name.endsWith('.json')).sort()) {
+    const week = JSON.parse(readFileSync(join(jaWeekDir, file), 'utf8'));
+    const tokenFile = JSON.parse(readFileSync(join(tokenWeekDir, file), 'utf8'));
+    if (tokenFile.week !== week.week || tokenFile.sentences.length !== 10) {
+      errors.push(`ja/tokens/${file}: week token file mismatch`);
+      continue;
+    }
+    week.sentences.forEach((sentence, index) => {
+      const entry = tokenFile.sentences[index];
+      if (!entry || entry.sentence !== sentence.sentence) {
+        errors.push(`ja/tokens/${file} sentence ${index + 1}: sentence mismatch`);
+        return;
+      }
+      validateTokens(`ja/tokens/${file} sentence ${index + 1}`, sentence.sentence, entry.tokens);
+    });
+  }
+
+  const animeTokens = JSON.parse(readFileSync(join(dataRoot, 'ja', 'tokens', 'anime.json'), 'utf8'));
+  for (const file of ['conan.json', 'wuthering-waves.json', 'guilty-crown.json']) {
+    const series = JSON.parse(readFileSync(join(dataRoot, 'ja', 'anime', file), 'utf8'));
+    series.items.forEach((item) => {
+      const entry = animeTokens[item.id];
+      if (!entry) {
+        errors.push(`ja/tokens/anime.json: missing ${item.id}`);
+        return;
+      }
+      if (entry.anime?.sentence !== item.animeSentence) errors.push(`ja/tokens/anime.json ${item.id}: anime sentence mismatch`);
+      if (entry.daily?.sentence !== item.dailySentence) errors.push(`ja/tokens/anime.json ${item.id}: daily sentence mismatch`);
+      validateTokens(`ja/tokens/anime.json ${item.id} anime`, item.animeSentence, entry.anime?.tokens);
+      validateTokens(`ja/tokens/anime.json ${item.id} daily`, item.dailySentence, entry.daily?.tokens);
+    });
+  }
+} catch (error) {
+  errors.push(`ja/tokens: ${error instanceof Error ? error.message : String(error)}`);
 }
 
 if (errors.length) {

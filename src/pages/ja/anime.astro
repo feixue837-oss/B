@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BeginnerSegControls from '../../components/BeginnerSegControls.astro';
+import BeginnerSegScript from '../../components/BeginnerSegScript.astro';
+import JaSentence from '../../components/JaSentence.astro';
 import { getAnimeItems, getAnimeMeta, getAnimeSeries } from '../../lib/anime';
 import { languagePath, weekPath } from '../../lib/paths';
+import { getAnimeSentenceTokens } from '../../lib/tokens';
 
 const meta = getAnimeMeta();
 const series = getAnimeSeries();
 const items = getAnimeItems();
 const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
+const canonicalCount = items.filter((item) => item.sourceType === 'canonical').length;
+const contextCount = items.filter((item) => item.sourceType === 'context').length;
 ---
 <BaseLayout title={`${meta.title} · 日语`} current="ja-anime" description={meta.intro}>
   <section class="hero" data-anime-page data-speech-lang="ja-JP">
@@ -28,6 +34,10 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
           <h2>{entry.title}</h2>
           <p class="muted">{info?.description}</p>
           <p><strong data-series-mastered={entry.id}>已掌握 0 / {entry.items.length}</strong></p>
+          <p class="muted">
+            原台词 {entry.items.filter((item) => item.sourceType === 'canonical').length}
+            · 语境例句 {entry.items.filter((item) => item.sourceType === 'context').length}
+          </p>
         </article>
       );
     })}
@@ -44,12 +54,16 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
     <button type="button" class="chip" data-jlpt-filter="N5">N5</button>
     <button type="button" class="chip" data-jlpt-filter="N4">N4</button>
     <button type="button" class="chip" data-jlpt-filter="N3">N3</button>
+    <button type="button" class="chip is-active" data-source-filter="all">全部出处</button>
+    <button type="button" class="chip" data-source-filter="canonical">原台词 {canonicalCount}</button>
+    <button type="button" class="chip" data-source-filter="context">语境例句 {contextCount}</button>
     <label class="sr-only" for="anime-search">搜索例句</label>
-    <input id="anime-search" type="search" placeholder="搜索语法、场景、句子或翻译…" data-anime-search />
+    <input id="anime-search" type="search" placeholder="搜索人物、出处、语法、句子或翻译…" data-anime-search />
   </div>
   <div class="study-actions no-print">
     <button type="button" data-toggle-translation aria-pressed="false">隐藏中文，自测</button>
     <button type="button" data-toggle-reading aria-pressed="false">隐藏假名注音</button>
+    <BeginnerSegControls />
   </div>
   <p class="muted no-print" data-speech-status></p>
   <p class="muted" data-anime-count>显示 {items.length} / {items.length} 张对照卡</p>
@@ -61,6 +75,10 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
         item.sceneTag,
         item.jlptLevel,
         item.grammarPoint,
+        item.character,
+        item.scene,
+        item.episodeOrChapter ?? '',
+        item.sourceType === 'canonical' ? '原台词' : '语境例句',
         item.animeSentence,
         item.animeTranslation,
         item.dailySentence,
@@ -73,6 +91,7 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
           data-anime-card
           data-series={item.seriesId}
           data-jlpt={item.jlptLevel}
+          data-source={item.sourceType}
           data-search={haystack}
           data-item-id={item.id}
         >
@@ -80,15 +99,21 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
             <div class="sentence-head">
               <div class="chip-row">
                 <span class="chip">{item.seriesTitle}</span>
+                <span class={`source-badge source-${item.sourceType}`}>{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</span>
+                <span class="chip">{item.character}</span>
                 <span class="chip">{item.sceneTag}</span>
                 <span class={`jlpt-badge jlpt-${item.jlptLevel.toLowerCase()}`}>JLPT {item.jlptLevel}</span>
                 <a class="chip" href={weekPath('ja', item.relatedWeek)}>第 {item.relatedWeek} 周 · {item.grammarPoint}</a>
               </div>
               <button class="icon-btn no-print" type="button" data-speak={item.animeSentence} aria-label="朗读动漫语境句">朗读</button>
             </div>
-            <p class="kicker">动漫语境版</p>
-            <p class="sentence-text">{item.animeSentence}</p>
-            <p class="reading" data-reading>{item.animeReading}</p>
+            {item.sourceType === 'canonical' && item.episodeOrChapter && (
+              <p class="source-cite">{item.episodeOrChapter}</p>
+            )}
+            <p class="source-scene">{item.scene}</p>
+            <p class="kicker">{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</p>
+            <JaSentence text={item.animeSentence} tokens={getAnimeSentenceTokens(item.id, 'anime', item.animeSentence)} />
+            <p class="reading ja-full-reading" data-reading>{item.animeReading}</p>
             <p class="translation" data-translation>{item.animeTranslation}</p>
             <p class="note">{item.toneNote}</p>
           </div>
@@ -97,8 +122,8 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
               <p class="kicker">现实日常对照版</p>
               <button class="icon-btn no-print" type="button" data-speak={item.dailySentence} aria-label="朗读现实日常句">朗读</button>
             </div>
-            <p class="sentence-text">{item.dailySentence}</p>
-            <p class="reading" data-reading>{item.dailyReading}</p>
+            <JaSentence text={item.dailySentence} tokens={getAnimeSentenceTokens(item.id, 'daily', item.dailySentence)} />
+            <p class="reading ja-full-reading" data-reading>{item.dailyReading}</p>
             <p class="translation" data-translation>{item.dailyTranslation}</p>
           </div>
           <label class="mastered no-print">
@@ -122,6 +147,7 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
   const speechLang = page?.getAttribute('data-speech-lang') || 'ja-JP';
   let seriesFilter = 'all';
   let jlptFilter = 'all';
+  let sourceFilter = 'all';
 
   function readMastered() {
     try {
@@ -137,8 +163,9 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
     cards.forEach((card) => {
       const matchSeries = seriesFilter === 'all' || card.getAttribute('data-series') === seriesFilter;
       const matchJlpt = jlptFilter === 'all' || card.getAttribute('data-jlpt') === jlptFilter;
+      const matchSource = sourceFilter === 'all' || card.getAttribute('data-source') === sourceFilter;
       const matchQuery = !query || (card.getAttribute('data-search') || '').includes(query);
-      const show = matchSeries && matchJlpt && matchQuery;
+      const show = matchSeries && matchJlpt && matchSource && matchQuery;
       card.classList.toggle('hidden', !show);
       if (show) visible += 1;
     });
@@ -176,6 +203,16 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
     });
   });
 
+  document.querySelectorAll('[data-source-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      sourceFilter = button.getAttribute('data-source-filter') || 'all';
+      document.querySelectorAll('[data-source-filter]').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+      });
+      applyFilters();
+    });
+  });
+
   search?.addEventListener('input', applyFilters);
 
   const translationBtn = document.querySelector('[data-toggle-translation]');
@@ -193,6 +230,7 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
     readingBtn.setAttribute('aria-pressed', String(hidden));
     readingBtn.textContent = hidden ? '显示假名注音' : '隐藏假名注音';
     document.querySelectorAll('[data-reading]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+    document.documentElement.classList.toggle('hide-ruby', hidden);
   });
 
   const mastered = readMastered();
@@ -230,3 +268,4 @@ const seriesInfo = new Map(meta.series.map((item) => [item.id, item]));
     button.addEventListener('click', () => speak(button.getAttribute('data-speak') || ''));
   });
 </script>
+<BeginnerSegScript />
