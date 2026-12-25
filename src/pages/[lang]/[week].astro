@@ -98,13 +98,19 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
                 <div class="sentence-head">
                   <div class="chip-row">
                     <span class="chip">{item.seriesTitle}</span>
+                    <span class={`source-badge source-${item.sourceType}`}>{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</span>
+                    <span class="chip">{item.character}</span>
                     <span class="chip">{item.sceneTag}</span>
                     <span class={`jlpt-badge jlpt-${item.jlptLevel.toLowerCase()}`}>JLPT {item.jlptLevel}</span>
                     <span class="chip">{item.grammarPoint}</span>
                   </div>
                   <button class="icon-btn no-print" type="button" data-speak={item.animeSentence} aria-label="朗读动漫语境句">朗读</button>
                 </div>
-                <p class="kicker">动漫语境版</p>
+                {item.sourceType === 'canonical' && item.episodeOrChapter && (
+                  <p class="source-cite">{item.episodeOrChapter}</p>
+                )}
+                <p class="source-scene">{item.scene}</p>
+                <p class="kicker">{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</p>
                 <p class="sentence-text">{item.animeSentence}</p>
                 <p class="reading" data-reading>{item.animeReading}</p>
                 <p class="translation" data-translation>{item.animeTranslation}</p>

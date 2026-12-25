@@ -58,7 +58,7 @@ src/data/
 - `microOutput.shadowingTip` 与 2–3 条 `diaryPrompts`
 - 日语周次另外包含 `jlptLevel`（`N5` / `N4` / `N3`）和一句 `jlptFocus`
 
-`src/data/ja/meta.json` 的 `jlpt` 字段说明三个等级的目标、学习提示，以及两套视图如何互补。动漫模块数据与周次 JSON 分开：`src/data/ja/anime/` 是唯一数据源，每部作品至少 12 张对照卡，字段包括动漫句、日常替换句、读音、翻译、语气说明、`jlptLevel` 和 `relatedWeek`。每周至少映射 2 张对照卡，周次页按 `relatedWeek` 读取，不在周次 JSON 里重复存放例句。
+`src/data/ja/meta.json` 的 `jlpt` 字段说明三个等级的目标、学习提示，以及两套视图如何互补。动漫模块数据与周次 JSON 分开：`src/data/ja/anime/` 是唯一数据源，每部作品至少 12 张对照卡。每张卡包含动漫句、日常替换句、读音、翻译、语气说明、`jlptLevel`、`relatedWeek`、`character`、`scene` 和 `sourceType`。`sourceType` 为 `canonical` 时必须填写可核实的 `episodeOrChapter`；为 `context` 时不得填写集数或章节，避免编造出处。每周至少映射 2 张对照卡，周次页按 `relatedWeek` 读取，不在周次 JSON 里重复存放例句。
 
 `npm run validate` 和 `npm run build` 会检查全部 38 周、日语 JLPT 字段，以及 `src/data/ja/anime/` 下的对照卡。
 

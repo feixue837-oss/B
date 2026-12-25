@@ -407,6 +407,37 @@ button[aria-pressed="true"], .chip.is-active {
   color: var(--clay);
 }
 
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.source-canonical {
+  background: #1f3a34;
+  color: #f6f1e7;
+}
+
+.source-context {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.source-cite,
+.source-scene {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.source-cite {
+  color: var(--forest-2);
+  font-weight: 700;
+}
+
 @media (max-width: 860px) {
   .pillars, .lang-grid, .habit-grid, .rule-grid, .week-card, .series-grid {
     grid-template-columns: 1fr;

@@ -103,6 +103,10 @@ const animeItemSchema = z.object({
   jlptLevel: z.enum(JLPT_LEVELS),
   relatedWeek: z.number().int().min(1).max(20),
   grammarPoint: z.string().min(2),
+  sourceType: z.enum(['canonical', 'context']),
+  character: z.string().min(2),
+  episodeOrChapter: z.string().min(2).optional(),
+  scene: z.string().min(4),
   animeSentence: z.string().min(4),
   animeReading: z.string().min(2),
   animeTranslation: z.string().min(2),
@@ -110,6 +114,21 @@ const animeItemSchema = z.object({
   dailySentence: z.string().min(4),
   dailyReading: z.string().min(2),
   dailyTranslation: z.string().min(2),
+}).superRefine((item, ctx) => {
+  if (item.sourceType === 'canonical' && !item.episodeOrChapter?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${item.id}: canonical cards require episodeOrChapter`,
+      path: ['episodeOrChapter'],
+    });
+  }
+  if (item.sourceType === 'context' && item.episodeOrChapter?.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${item.id}: context cards must omit episodeOrChapter`,
+      path: ['episodeOrChapter'],
+    });
+  }
 });
 
 const animeSeriesSchema = z.object({
