@@ -1,0 +1,92 @@
+{
+  "week": 11,
+  "slug": "week-11",
+  "stage": 3,
+  "title": "定语从句（如何把修饰信息往名词后面挂）",
+  "summary": "英语把额外信息挂在名词后面：who/that 指人，which/that 指物，where/when 指地点和时间。",
+  "keywords": ["定语从句", "who", "which", "that", "where"],
+  "rule": {
+    "whatItDoes": "让一个名词带上更精确的身份，而不必另起一句。",
+    "howItWorks": "先说名词，再用关系词引出从句。限定性从句不加逗号；补充说明可加逗号并用 which/who。",
+    "commonPitfall": "不要在从句里再重复宾语，比如 the book that I bought it。关系词已经代替了那个名词。"
+  },
+  "sentences": [
+    {
+      "sentence": "The nurse who treated my ankle also explained the follow-up schedule.",
+      "reading": "who treated 修饰 nurse。",
+      "translation": "给我处理脚踝的那位护士也说明了复诊安排。",
+      "formTag": "基础肯定",
+      "note": "who 从句挂在人后面，补充身份。"
+    },
+    {
+      "sentence": "I did not keep the receipt that the clerk printed in faded ink.",
+      "reading": "that the clerk printed 修饰 receipt。",
+      "translation": "我没有留下店员用褪色墨水打印的那张收据。",
+      "formTag": "否定",
+      "note": "that 从句限定是哪一张收据。"
+    },
+    {
+      "sentence": "Is this the studio where the night class records its podcasts?",
+      "reading": "where 修饰 studio，表地点。",
+      "translation": "这就是夜校录播客的那间工作室吗？",
+      "formTag": "疑问",
+      "note": "where 从句回答“哪个地方”。"
+    },
+    {
+      "sentence": "People whose bikes were stolen filed reports at the east desk.",
+      "reading": "whose bikes 表所属。",
+      "translation": "自行车被偷的人在东侧服务台做了登记。",
+      "formTag": "人称/时态变换",
+      "note": "whose 把所属关系挂到名词后，主语换成复数人。"
+    },
+    {
+      "sentence": "The winter when the river froze early still shapes local fishing rules.",
+      "reading": "when 修饰 winter，表时间。",
+      "translation": "河面提前结冰的那个冬天，至今仍影响着当地捕鱼规定。",
+      "formTag": "人称/时态变换",
+      "note": "when 从句把时间名词说具体。"
+    },
+    {
+      "sentence": "There is a quiet cafe near the station that stays open after the last train.",
+      "reading": "that stays open 修饰 cafe。",
+      "translation": "车站附近有一家安静的咖啡馆，末班车后仍营业。",
+      "formTag": "语法叠加",
+      "note": "叠上第 10 周 there be，再把定语从句挂到 cafe 后。"
+    },
+    {
+      "sentence": "The notes which were left on the shared drive have already been copied.",
+      "reading": "which were left 被动从句；have been copied 完成被动。",
+      "translation": "留在共享盘上的那些笔记已经被复制了。",
+      "formTag": "语法叠加",
+      "note": "叠上第 8 周被动：从句和主句都可以被动。"
+    },
+    {
+      "sentence": "That's the guy who fixed my lock. Tell him I said thanks.",
+      "reading": "That's the guy who 口语指认。",
+      "translation": "就是那个帮我修锁的人。跟他说我道谢了。",
+      "formTag": "口语高频",
+      "note": "口语指认常用 That's the ... who。"
+    },
+    {
+      "sentence": "I reread the letter that my grandmother wrote before she moved south.",
+      "reading": "that my grandmother wrote 修饰 letter。",
+      "translation": "我重读了祖母南迁前写的那封信。",
+      "formTag": "日记第一人称",
+      "note": "日记可用定语从句把回忆对象说具体。"
+    },
+    {
+      "sentence": "Writers who bury the key noun under too many clauses often lose readers who only need the main action first.",
+      "reading": "两个 who 从句分别修饰 Writers 和 readers。",
+      "translation": "把关键词埋在太多从句下的作者，常常会失去那些只想先看到主要动作的读者。",
+      "formTag": "书面/长句",
+      "note": "书面长句可以有从句，但主名词和主动作仍要先站稳。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时先读完名词，再轻轻挂上从句；不要在从句里把名词再说一遍。",
+    "diaryPrompts": [
+      "写一个对你重要的人，用 who 从句说明他/她做了什么。",
+      "写一个地方，用 where 从句说明你在那里做过什么。"
+    ]
+  }
+}

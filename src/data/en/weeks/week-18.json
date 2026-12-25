@@ -1,0 +1,92 @@
+{
+  "week": 18,
+  "slug": "week-18",
+  "stage": 4,
+  "title": "语篇逻辑连接词与转述（让口语和日记成段而不是碎句）",
+  "summary": "单句会了之后，要用连接词和转述把句子串成段：先发生什么，为什么，别人怎么说，最后落到自己的判断。",
+  "keywords": ["however", "therefore", "meanwhile", "转述", "成段"],
+  "rule": {
+    "whatItDoes": "把碎句收成有推进关系的段落，并能转述别人的话。",
+    "howItWorks": "however 转折，therefore 结果，meanwhile 同时，in other words 换说法。转述时人称、时态和语序要跟着调整。",
+    "commonPitfall": "不要每句都用 and 粘住。转述疑问时不要保留原来的倒装语序。"
+  },
+  "sentences": [
+    {
+      "sentence": "The trail was muddy; therefore, we turned back at the stone marker.",
+      "reading": "therefore 引出结果。",
+      "translation": "步道泥泞，因此我们在石标处折返。",
+      "formTag": "基础肯定",
+      "note": "therefore 把原因和结果接成一段逻辑。"
+    },
+    {
+      "sentence": "The cafe was open; however, it was not serving food after nine.",
+      "reading": "however 转折；not serving 否定。",
+      "translation": "咖啡馆开着，然而九点后不再供应食物。",
+      "formTag": "否定",
+      "note": "however 承认前句，再给出限制。"
+    },
+    {
+      "sentence": "She asked whether we had finished the draft and when we could send it.",
+      "reading": "whether / when 转述疑问，语序不倒装。",
+      "translation": "她问我们是否写完了草稿，以及何时能发给她。",
+      "formTag": "疑问",
+      "note": "转述疑问用陈述语序。"
+    },
+    {
+      "sentence": "Meanwhile, the volunteers packed the remaining kits while the driver checked the route.",
+      "reading": "Meanwhile 同时推进另一条线。",
+      "translation": "与此同时，司机核对路线时，志愿者把剩下的物资打包好。",
+      "formTag": "人称/时态变换",
+      "note": "meanwhile 让段落同时推进两条动作线。"
+    },
+    {
+      "sentence": "He said that he would revise the outline, and he added that the deadline still stood.",
+      "reading": "said that / added that 转述陈述。",
+      "translation": "他说他会修改提纲，并补充说截止日期仍然有效。",
+      "formTag": "人称/时态变换",
+      "note": "转述时 will 常退成 would。"
+    },
+    {
+      "sentence": "If the hall is still crowded, we should wait outside; otherwise, we can take the seats near the aisle.",
+      "reading": "If 条件；otherwise 另一选择。",
+      "translation": "如果大厅仍然拥挤，我们就该在外面等；否则可以坐靠过道的位子。",
+      "formTag": "语法叠加",
+      "note": "叠上第 16 周条件句，用 otherwise 接另一分支。"
+    },
+    {
+      "sentence": "It was the missing signature that delayed the form; in other words, the content itself was complete.",
+      "reading": "强调句；in other words 换说法。",
+      "translation": "耽误表格的是缺失的签名；换句话说，内容本身是完整的。",
+      "formTag": "语法叠加",
+      "note": "叠上第 17 周强调句，再用换说法把意思说透。"
+    },
+    {
+      "sentence": "Anyway, she texted that she'd be late, so we started without her.",
+      "reading": "Anyway 口语转场；she'd 转述缩约。",
+      "translation": "总之，她发消息说会晚到，所以我们没等她就开始了。",
+      "formTag": "口语高频",
+      "note": "口语用 anyway / so 快速转场和收束。"
+    },
+    {
+      "sentence": "I missed the morning briefing; still, I read the notes and wrote down what I needed to finish tonight.",
+      "reading": "still 转折；what 从句。",
+      "translation": "我错过了早会，不过我还是看了笔记，并写下今晚需要完成的事。",
+      "formTag": "日记第一人称",
+      "note": "日记成段：先挫折，再补救，最后落到今晚任务。"
+    },
+    {
+      "sentence": "A coherent paragraph usually moves from context to claim, supports the claim with one concrete detail, and closes by stating what should happen next.",
+      "reading": "moves from ... to ...；what 从句收束。",
+      "translation": "一段连贯的文字通常从背景推进到主张，用一个具体细节支撑主张，并以接下来该发生什么收尾。",
+      "formTag": "书面/长句",
+      "note": "成段不是堆连接词，而是让信息按顺序推进。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读成段材料时，把连接词当作路标；转述句按陈述语序读。",
+    "diaryPrompts": [
+      "用三句话写今天：先发生什么，然而怎样，因此你做了什么。",
+      "转述别人对你说的一句话，注意人称和时态。"
+    ]
+  }
+}

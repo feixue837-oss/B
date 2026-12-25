@@ -1,0 +1,92 @@
+{
+  "week": 1,
+  "slug": "week-01",
+  "stage": 1,
+  "title": "5 种核心句型与基本语序（主谓宾 / 主系表）",
+  "summary": "英语句子先找动词。动作句走主谓宾，状态句走主系表；其余三种是这两种骨架的加长版。",
+  "keywords": ["主谓宾", "主系表", "语序", "双宾语", "宾补"],
+  "rule": {
+    "whatItDoes": "告诉你英语句子的默认座位：谁、做什么或是什么、作用到谁。",
+    "howItWorks": "主语在前，动词紧跟其后；有宾语就放动词后，有表语就放系动词后。地点和时间通常靠后。",
+    "commonPitfall": "不要按中文习惯把宾语提前，也不要把形容词直接当动词用，比如不能说 I very like 或 She beautiful。"
+  },
+  "sentences": [
+    {
+      "sentence": "The night clerk locked the side door after the last guest left.",
+      "reading": "重音在 clerk / locked / door；after 从句轻轻带过。",
+      "translation": "最后一位客人离开后，夜班前台锁上了侧门。",
+      "formTag": "基础肯定",
+      "note": "主谓宾：clerk locked door，时间信息挂在句尾。"
+    },
+    {
+      "sentence": "This soup does not taste salty enough for my father.",
+      "reading": "taste 作系动词，不读成“品尝”的动作感。",
+      "translation": "这汤对我父亲来说不够咸。",
+      "formTag": "否定",
+      "note": "主系表：taste + salty，否定落在系动词相关的助动词上。"
+    },
+    {
+      "sentence": "Did the new intern send the client a revised schedule?",
+      "reading": "Did 弱读；client 和 schedule 是两个宾语。",
+      "translation": "新实习生把改过的日程发给客户了吗？",
+      "formTag": "疑问",
+      "note": "主谓双宾：send someone something，疑问把 Did 提前。"
+    },
+    {
+      "sentence": "Those old maps made the hikers nervous near the ridge.",
+      "reading": "made 后接宾语 hikers，再接形容词 nervous。",
+      "translation": "那些旧地图让徒步者在山脊附近紧张起来。",
+      "formTag": "人称/时态变换",
+      "note": "主谓宾补：made + 人 + 形容词，主语换成复数事物。"
+    },
+    {
+      "sentence": "Her advice remains useful even when the software changes.",
+      "reading": "remains 是系动词，useful 是表语。",
+      "translation": "即便软件更新了，她的建议仍然有用。",
+      "formTag": "人称/时态变换",
+      "note": "主系表换成 remain，主语从人换成抽象名词 advice。"
+    },
+    {
+      "sentence": "A clear subject and a strong verb keep a short email readable.",
+      "reading": "keep + email + readable，readable 补充说明宾语状态。",
+      "translation": "清楚的主语和有力的动词能让短邮件保持好读。",
+      "formTag": "语法叠加",
+      "note": "把主谓宾补和主系表直觉叠在同一句：keep something + 形容词。"
+    },
+    {
+      "sentence": "We call the quiet room beside the stairs the focus booth.",
+      "reading": "call 后先宾语 room，再补语 booth。",
+      "translation": "我们把楼梯旁那间安静的屋子叫作专注舱。",
+      "formTag": "语法叠加",
+      "note": "主谓宾补的命名用法：call A B。"
+    },
+    {
+      "sentence": "Sounds good. I'll grab us two seats by the window.",
+      "reading": "口语里 Sounds good 省主语；grab us two seats 是双宾。",
+      "translation": "听起来不错。我去靠窗给我们占两个座。",
+      "formTag": "口语高频",
+      "note": "口语常省主语，双宾结构在日常安排里极常见。"
+    },
+    {
+      "sentence": "I felt restless after dinner, so I walked to the river and called my sister.",
+      "reading": "felt 是系动词；walked / called 是两个并列动作。",
+      "translation": "晚饭后我坐立不安，于是走到河边，给姐姐打了电话。",
+      "formTag": "日记第一人称",
+      "note": "日记里常先用主系表写状态，再用主谓宾写动作。"
+    },
+    {
+      "sentence": "In most workplace messages, a complete sentence shows who acted, what changed, and whom the change affected.",
+      "reading": "shows 后接三个并列宾语从句的雏形，先感受完整信息顺序。",
+      "translation": "在多数职场消息里，一个完整句子会交代谁做了动作、什么变了、变化影响到谁。",
+      "formTag": "书面/长句",
+      "note": "书面句仍先立住主谓宾，再把细节往后挂。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时先拍出主语和动词，再补宾语或表语；不要把中文语序带进英语。",
+    "diaryPrompts": [
+      "今天哪一件事可以用“主谓宾”写清楚？",
+      "此刻你的状态更适合用主系表，还是用动作句？"
+    ]
+  }
+}

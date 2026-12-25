@@ -1,0 +1,92 @@
+{
+  "week": 2,
+  "slug": "week-02",
+  "stage": 1,
+  "title": "一般现在 / 过去 / 将来 + 助动词（do / does / did / will 的否定与疑问）",
+  "summary": "英语时态不只靠动词变形。否定和疑问常常请助动词出场：do、does、did、will。",
+  "keywords": ["一般现在", "一般过去", "一般将来", "助动词", "否定疑问"],
+  "rule": {
+    "whatItDoes": "帮你把习惯、过去事实和将来打算说清楚，并正确提问、否定。",
+    "howItWorks": "肯定句动词自己扛时态；否定和疑问把时态交给 do/does/did/will，实义动词回到原形。",
+    "commonPitfall": "不要说 Does she likes，也不要说 Did you went。助动词出现后，后面的动词不再变过去式或第三人称。"
+  },
+  "sentences": [
+    {
+      "sentence": "The bakery opens before sunrise and sells out of rye bread by noon.",
+      "reading": "opens / sells 都是第三人称现在时。",
+      "translation": "面包店日出前开门，到中午前黑麦面包就卖完。",
+      "formTag": "基础肯定",
+      "note": "一般现在时写习惯和规律，主语是单数店名。"
+    },
+    {
+      "sentence": "I do not trust weather apps when the wind changes this fast.",
+      "reading": "do not 可连读成 don't；trust 保持原形。",
+      "translation": "风变得这么快时，我不信天气预报软件。",
+      "formTag": "否定",
+      "note": "否定用 do not + 原形，时态由 do 承担。"
+    },
+    {
+      "sentence": "Did the landlord fix the heater before the cold snap?",
+      "reading": "Did 提前；fix 用原形，不再说 fixed。",
+      "translation": "房东在寒潮到来前修好暖气了吗？",
+      "formTag": "疑问",
+      "note": "过去疑问：Did + 主语 + 原形。"
+    },
+    {
+      "sentence": "She kept the receipts, but she does not keep paper tickets anymore.",
+      "reading": "前半句过去 kept，后半句现在 does not keep。",
+      "translation": "她以前留着收据，但现在不再留纸质票了。",
+      "formTag": "人称/时态变换",
+      "note": "同一人从过去习惯切到现在习惯，否定靠 does。"
+    },
+    {
+      "sentence": "Will the night bus still run if the concert ends late?",
+      "reading": "Will 提前；run 用原形。",
+      "translation": "如果音乐会结束得晚，夜班公交还会开吗？",
+      "formTag": "人称/时态变换",
+      "note": "将来疑问把 Will 放到句首，条件从句仍用现在时。"
+    },
+    {
+      "sentence": "My brother works night shifts, so he does not answer calls after breakfast.",
+      "reading": "works 与 does not answer 同属现在习惯。",
+      "translation": "我弟弟上夜班，所以早饭后他不接电话。",
+      "formTag": "语法叠加",
+      "note": "叠上第 1 周主谓宾，再用 so 连接两个现在时事实。"
+    },
+    {
+      "sentence": "They moved the meeting to Thursday because the printer did not arrive on Tuesday.",
+      "reading": "moved 是过去肯定；did not arrive 是过去否定。",
+      "translation": "因为打印机周二没到，他们把会改到了周四。",
+      "formTag": "语法叠加",
+      "note": "过去肯定与过去否定叠在因果句里。"
+    },
+    {
+      "sentence": "You free later? I don't think the cafe closes before nine.",
+      "reading": "口语常省 Are；don't think 是否定转移。",
+      "translation": "你晚点有空吗？我觉得那家咖啡馆九点前不会关门。",
+      "formTag": "口语高频",
+      "note": "口语疑问可省助动词，否定常落在 think 上。"
+    },
+    {
+      "sentence": "I missed the early train, so I will finish the report on the later one.",
+      "reading": "missed 过去；will finish 将来打算。",
+      "translation": "我错过了早班车，所以会在晚一点的车上把报告写完。",
+      "formTag": "日记第一人称",
+      "note": "日记里常用过去交代已发生，用 will 写下接下来的安排。"
+    },
+    {
+      "sentence": "When a routine changes, careful writers mark the old habit in the past and the new plan with will or a present schedule.",
+      "reading": "mark 后接两个并列宾语，注意 past / will / present 的对照。",
+      "translation": "当惯例改变时，细心的写作者会用过去时标出旧习惯，用 will 或现在时刻表标出新计划。",
+      "formTag": "书面/长句",
+      "note": "书面说明把三种时间放在同一句里对照。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "否定和疑问句跟读时，把重音放在 don't / didn't / will，后面的动词轻轻带过。",
+    "diaryPrompts": [
+      "写一件你过去常做、现在不再做的事。",
+      "写一个明天会做、但今天还没做的安排。"
+    ]
+  }
+}

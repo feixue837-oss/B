@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLanguages, getWeeks } from '../lib/data';
+import { languagePath, weekPath } from '../lib/paths';
+
+const languages = getLanguages().map((language) => ({
+  ...language,
+  firstWeek: weekPath(language.id, 1),
+  href: languagePath(language.id),
+  weekCount: getWeeks(language.id).length,
+}));
+---
+<BaseLayout title="语法骨架 · 英语 18 周 / 日语 20 周" current="home">
+  <section class="hero">
+    <p class="kicker">3–6 个月自学框架</p>
+    <h1>先搭骨架，再把听、读、写接上去</h1>
+    <p class="lead">
+      每周只攻一个核心语法现象，按交际表达功能由浅入深排列。不走传统词性目录，也不堆砌术语。
+      每周 10 句结构真正不同的例句，配合砸听、泛读和微输出。
+    </p>
+  </section>
+
+  <section class="pillars" aria-label="四条学习支柱">
+    <article class="pillar">
+      <h2>精读骨架</h2>
+      <p>每周吃透 1 个语法现象和 10 句变体，先建立能开口的句型直觉。</p>
+    </article>
+    <article class="pillar">
+      <h2>砸听</h2>
+      <p>用不降智的真实语速材料听。第 8 句口语形专门给听力搭桥。</p>
+    </article>
+    <article class="pillar">
+      <h2>泛读</h2>
+      <p>每周做一次直觉检查：长句、书面句能不能在阅读里认出来。</p>
+    </article>
+    <article class="pillar">
+      <h2>微输出</h2>
+      <p>跟读影子练习，再写 2–3 句第一人称日记，把骨架变成自己的话。</p>
+    </article>
+  </section>
+
+  <section class="lang-grid" aria-label="语言课程">
+    {languages.map((language) => (
+      <article class="lang-card" data-lang-card={language.id} data-weeks={language.weekCount}>
+        <p class="kicker">{language.nativeLabel}</p>
+        <h2>{language.nameZh} · {language.weekCount} 周</h2>
+        <p class="muted">{language.stages.map((stage) => stage.title).join(' · ')}</p>
+        <p><strong data-progress-label>已完成 0 / {language.weekCount} 周</strong></p>
+        <div class="progress" aria-hidden="true"><span data-progress-bar></span></div>
+        <p class="toolbar">
+          <a class="btn primary" href={language.href}>查看路线图</a>
+          <a class="btn" href={language.firstWeek}>从第 1 周开始</a>
+        </p>
+      </article>
+    ))}
+  </section>
+
+  <section class="panel" style="margin-top:22px">
+    <h2>本周习惯打卡</h2>
+    <p class="muted">三条轨道分开记。勾选后保存在本机，下周可重新开始。</p>
+    <div class="habit-grid" data-habit-tracker>
+      <label class="habit-card"><input type="checkbox" data-habit="intensive" /> 精读：本周语法骨架</label>
+      <label class="habit-card"><input type="checkbox" data-habit="listening" /> 砸听：真实语速输入</label>
+      <label class="habit-card"><input type="checkbox" data-habit="extensive" /> 泛读：本周直觉检查</label>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const STORE = 'grammar-skeleton';
+
+  function readJson(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  document.querySelectorAll('[data-lang-card]').forEach((card) => {
+    const lang = card.getAttribute('data-lang-card');
+    const total = Number(card.getAttribute('data-weeks') || '0');
+    const progress = readJson(`${STORE}:progress`, {});
+    const done = Object.keys(progress).filter((key) => key.startsWith(`${lang}:`) && progress[key]?.complete).length;
+    const label = card.querySelector('[data-progress-label]');
+    const bar = card.querySelector('[data-progress-bar]');
+    if (label) label.textContent = `已完成 ${done} / ${total} 周`;
+    if (bar) bar.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+  });
+
+  const habits = readJson(`${STORE}:habits`, {});
+  document.querySelectorAll('[data-habit]').forEach((input) => {
+    const key = input.getAttribute('data-habit');
+    input.checked = Boolean(habits[key]);
+    input.addEventListener('change', () => {
+      habits[key] = input.checked;
+      localStorage.setItem(`${STORE}:habits`, JSON.stringify(habits));
+    });
+  });
+</script>

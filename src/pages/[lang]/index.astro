@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLanguage, getLanguages, getWeeks } from '../../lib/data';
+import { weekPath } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return getLanguages().map((language) => ({ params: { lang: language.id } }));
+}
+
+const { lang } = Astro.params;
+const language = getLanguage(lang!);
+const weeks = getWeeks(language.id);
+---
+<BaseLayout title={`${language.nameZh}语法骨架 · ${language.weeks} 周`} current={language.id}>
+  <section class="hero">
+    <p class="kicker">{language.nativeLabel} · {language.weeks} 周</p>
+    <h1>{language.nameZh}语法骨架</h1>
+    <p class="lead">按四个阶段推进。可用阶段筛选、关键词搜索，并勾选已完成的周次。</p>
+  </section>
+
+  <div class="toolbar no-print" data-roadmap-toolbar>
+    <button type="button" class="chip is-active" data-stage-filter="all">全部阶段</button>
+    {language.stages.map((stage) => (
+      <button type="button" class="chip" data-stage-filter={String(stage.id)}>{stage.title}</button>
+    ))}
+    <label class="sr-only" for="week-search">搜索周次</label>
+    <input id="week-search" type="search" placeholder="搜索课题、关键词或例句功能…" data-week-search />
+  </div>
+
+  {language.stages.map((stage) => (
+    <section class={`panel stage-${stage.id}`} data-stage-section={stage.id} style="margin-bottom:16px">
+      <p class="stage-label">阶段 {stage.id}</p>
+      <h2>{stage.title}</h2>
+      <p class="muted">{stage.summary}</p>
+    </section>
+  ))}
+
+  <div class="week-list" data-week-list>
+    {weeks.map((week) => {
+      const stage = language.stages.find((item) => item.id === week.stage);
+      const haystack = [week.title, week.summary, ...week.keywords, stage?.title ?? ''].join(' ').toLowerCase();
+      return (
+        <article
+          class={`week-card stage-${week.stage}`}
+          data-week-card
+          data-stage={week.stage}
+          data-search={haystack}
+          data-progress-key={`${language.id}:${week.slug}`}
+        >
+          <div class="week-index">{String(week.week).padStart(2, '0')}</div>
+          <div>
+            <p class="stage-label">{stage?.title}</p>
+            <h3><a href={weekPath(language.id, week.week)}>{week.title}</a></h3>
+            <p class="muted">{week.summary}</p>
+            <div class="chip-row">
+              {week.keywords.map((keyword) => <span class="chip">{keyword}</span>)}
+            </div>
+          </div>
+          <label class="mastered no-print">
+            <input type="checkbox" data-week-complete />
+            完成
+          </label>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<script>
+  const STORE = 'grammar-skeleton';
+  const progress = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
+  const cards = [...document.querySelectorAll('[data-week-card]')];
+  const search = document.querySelector('[data-week-search]');
+  let stage = 'all';
+
+  function applyFilters() {
+    const query = (search?.value || '').trim().toLowerCase();
+    cards.forEach((card) => {
+      const matchStage = stage === 'all' || card.getAttribute('data-stage') === stage;
+      const matchQuery = !query || (card.getAttribute('data-search') || '').includes(query);
+      card.classList.toggle('hidden', !(matchStage && matchQuery));
+    });
+    document.querySelectorAll('[data-stage-section]').forEach((section) => {
+      const id = section.getAttribute('data-stage-section');
+      section.classList.toggle('hidden', stage !== 'all' && stage !== id);
+    });
+  }
+
+  document.querySelectorAll('[data-stage-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      stage = button.getAttribute('data-stage-filter') || 'all';
+      document.querySelectorAll('[data-stage-filter]').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+      });
+      applyFilters();
+    });
+  });
+
+  search?.addEventListener('input', applyFilters);
+
+  cards.forEach((card) => {
+    const key = card.getAttribute('data-progress-key');
+    const box = card.querySelector('[data-week-complete]');
+    if (!key || !box) return;
+    box.checked = Boolean(progress[key]?.complete);
+    box.addEventListener('change', () => {
+      const current = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
+      current[key] = { ...(current[key] || {}), complete: box.checked };
+      localStorage.setItem(`${STORE}:progress`, JSON.stringify(current));
+    });
+  });
+</script>

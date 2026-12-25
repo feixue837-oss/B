@@ -1,0 +1,92 @@
+{
+  "week": 8,
+  "slug": "week-08",
+  "stage": 2,
+  "title": "被动语态（什么时候该把承受者放主语）",
+  "summary": "被动不是高级装饰。当承受者更重要、动作发出者不清楚或不想提时，就把承受者放到主语位置。",
+  "keywords": ["被动", "be + done", "by", "承受者", "正式说明"],
+  "rule": {
+    "whatItDoes": "把注意力从“谁做了”转到“什么被怎样了”。",
+    "howItWorks": "be 随时态变化，后面接过去分词。需要指出执行者时再加 by。",
+    "commonPitfall": "不要所有句子都改成被动。动作发出者清楚且重要时，主动句更自然。也不要漏掉 be：不能说 The window broken。"
+  },
+  "sentences": [
+    {
+      "sentence": "The old ferry tickets are kept in a locked drawer behind the counter.",
+      "reading": "are kept 现在被动；执行者不必出现。",
+      "translation": "旧船票被保存在柜台后面一个上锁的抽屉里。",
+      "formTag": "基础肯定",
+      "note": "承受者 tickets 做主语，存放方式比谁存放更重要。"
+    },
+    {
+      "sentence": "The side gate is not opened before 6 on public holidays.",
+      "reading": "is not opened 被动否定。",
+      "translation": "公共假日侧门六点前不会打开。",
+      "formTag": "否定",
+      "note": "规则说明常用被动否定，不点名谁来开门。"
+    },
+    {
+      "sentence": "Was the missing folder returned to the archive room?",
+      "reading": "Was 提前；returned 是过去分词。",
+      "translation": "那个丢失的文件夹被送回档案室了吗？",
+      "formTag": "疑问",
+      "note": "被动疑问把 be 提前，焦点仍在 folder。"
+    },
+    {
+      "sentence": "These chairs were repaired by a local carpenter last spring.",
+      "reading": "were repaired 过去被动；by 引出执行者。",
+      "translation": "这些椅子是去年春天由一位本地木匠修好的。",
+      "formTag": "人称/时态变换",
+      "note": "过去被动加上 by，主语换成复数物品。"
+    },
+    {
+      "sentence": "The announcement will be posted after the safety check is finished.",
+      "reading": "will be posted 将来被动；is finished 现在被动。",
+      "translation": "安全检查结束后，通知将会张贴出来。",
+      "formTag": "人称/时态变换",
+      "note": "将来被动和现在被动可以出现在同一安排里。"
+    },
+    {
+      "sentence": "The samples have been stored in ice since the lab received them at noon.",
+      "reading": "have been stored 完成被动；received 主动过去。",
+      "translation": "实验室中午收到样本后，它们就一直被存放在冰里。",
+      "formTag": "语法叠加",
+      "note": "叠上第 7 周完成时：have been + 过去分词。"
+    },
+    {
+      "sentence": "While the hall was being cleaned, visitors were asked to wait by the fountain.",
+      "reading": "was being cleaned 过去进行被动；were asked 过去被动。",
+      "translation": "大厅正在打扫时，访客被请到喷泉旁等候。",
+      "formTag": "语法叠加",
+      "note": "叠上第 6 周进行时：被动也可以进行。"
+    },
+    {
+      "sentence": "Sorry, that seat's taken. Mine got moved to the back row.",
+      "reading": "seat's taken 口语被动；got moved 口语被动。",
+      "translation": "抱歉，那个座位有人了。我的被换到后排了。",
+      "formTag": "口语高频",
+      "note": "口语常用 be taken / get moved 这种轻被动。"
+    },
+    {
+      "sentence": "I was delayed by a signal failure, so my notes were written on the platform.",
+      "reading": "was delayed by；were written 不提执行者。",
+      "translation": "我因为信号故障被耽搁了，所以笔记是在站台上写的。",
+      "formTag": "日记第一人称",
+      "note": "日记可用被动写“被外因影响”，不必总把 I 当动作发出者。"
+    },
+    {
+      "sentence": "In formal reports, passive sentences keep the procedure in focus when the operator is unknown or less important than the result.",
+      "reading": "keep ... in focus；when 从句解释使用条件。",
+      "translation": "在正式报告里，当操作者不明或不如结果重要时，被动句能让程序本身保持焦点。",
+      "formTag": "书面/长句",
+      "note": "书面被动服务于焦点，不是为了显得正式而硬改。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读被动句时先找承受者，再找 be + 过去分词；by 短语可轻读。",
+    "diaryPrompts": [
+      "写一件今天发生在你身上、你不是主动发起的事。",
+      "写一条公共规则，用被动且不必点名执行者。"
+    ]
+  }
+}

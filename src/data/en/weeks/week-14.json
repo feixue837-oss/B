@@ -1,0 +1,92 @@
+{
+  "week": 14,
+  "slug": "week-14",
+  "stage": 3,
+  "title": "不定式 to do 与动名词 doing（动词名词化与目的表达）",
+  "summary": "有的动词后面接 to do，有的接 doing。to do 常表目的或未完成，doing 常表事情本身或习惯。",
+  "keywords": ["不定式", "动名词", "目的", "want to", "enjoy doing"],
+  "rule": {
+    "whatItDoes": "把动作变成可以当主语、宾语或目的的成分。",
+    "howItWorks": "want/decide/hope 后常接 to do；enjoy/finish/avoid 后常接 doing。句首表目的用 To ... 或 in order to。",
+    "commonPitfall": "不要说 enjoy to swim 或 want going。stop to do 是停下来去做，stop doing 是停止正在做的事。"
+  },
+  "sentences": [
+    {
+      "sentence": "We decided to leave before dawn to avoid the holiday traffic.",
+      "reading": "decided to leave；to avoid 表目的。",
+      "translation": "我们决定黎明前出发，以避开假日车流。",
+      "formTag": "基础肯定",
+      "note": "decide to do，再用 to avoid 说明目的。"
+    },
+    {
+      "sentence": "She does not enjoy waiting in noisy halls without a book.",
+      "reading": "enjoy 后接 waiting。",
+      "translation": "她不喜欢在嘈杂大厅里干等，手边却没有书。",
+      "formTag": "否定",
+      "note": "enjoy 后用动名词，不用 to wait。"
+    },
+    {
+      "sentence": "Did you remember to lock the studio after the rehearsal?",
+      "reading": "remember to lock 记得去做。",
+      "translation": "排练结束后你记得锁工作室了吗？",
+      "formTag": "疑问",
+      "note": "remember to do 是记得去做某事。"
+    },
+    {
+      "sentence": "He stopped smoking last winter, but he still stops to buy tea on the way home.",
+      "reading": "stopped smoking 停止吸烟；stops to buy 停下来去买。",
+      "translation": "他去年冬天戒了烟，但回家路上仍会停下来买茶。",
+      "formTag": "人称/时态变换",
+      "note": "stop doing 与 stop to do 意思完全不同。"
+    },
+    {
+      "sentence": "Learning to read train diagrams took the interns a full afternoon.",
+      "reading": "Learning 动名词作主语；to read 不定式作宾语。",
+      "translation": "学会看列车时刻图花了实习生们整整一个下午。",
+      "formTag": "人称/时态变换",
+      "note": "动名词可作主语，不定式可继续挂在 learn 后。"
+    },
+    {
+      "sentence": "It is important to check whether the side door is locked before leaving the building.",
+      "reading": "It is important to check；whether 从句；before leaving。",
+      "translation": "离开大楼前，确认侧门是否锁好很重要。",
+      "formTag": "语法叠加",
+      "note": "叠上第 10、13 周：形式主语 + whether + 动名词。"
+    },
+    {
+      "sentence": "The volunteers who arrived early offered to carry the boxes that were blocking the ramp.",
+      "reading": "who 从句；offered to carry；that 从句。",
+      "translation": "早到的志愿者提出帮忙搬开堵住坡道的箱子。",
+      "formTag": "语法叠加",
+      "note": "叠上第 11 周定语从句，offer to do 表主动提出。"
+    },
+    {
+      "sentence": "Wanna grab coffee? I need to stretch my legs.",
+      "reading": "Wanna = want to；need to stretch。",
+      "translation": "想去喝杯咖啡吗？我得伸伸腿。",
+      "formTag": "口语高频",
+      "note": "口语 want to 常缩成 wanna。"
+    },
+    {
+      "sentence": "I tried to finish the draft tonight, but I ended up rewriting the opening instead.",
+      "reading": "tried to finish；ended up rewriting。",
+      "translation": "我本想今晚写完草稿，结果却改写了开头。",
+      "formTag": "日记第一人称",
+      "note": "try to do 与 end up doing 常一起出现在日记转折里。"
+    },
+    {
+      "sentence": "To keep a procedure usable, technical writers prefer short verbs and avoid burying the action inside abstract nouns.",
+      "reading": "To keep 表目的；prefer / avoid 后接不同形式。",
+      "translation": "为了让流程说明可用，技术写作者偏好短动词，并避免把动作埋进抽象名词里。",
+      "formTag": "书面/长句",
+      "note": "句首 To keep 直接给出写作目的。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时记住动词后的搭配：want to / enjoy doing；目的 to 要读出来。",
+    "diaryPrompts": [
+      "写一件你决定去做的事，以及你做它的目的。",
+      "写一件你享受或不享受的活动，必须用 doing。"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "week": 15,
+  "slug": "week-15",
+  "stage": 3,
+  "title": "分词 doing / done 作定语和状语（压缩长句的关键）",
+  "summary": "分词能把从句压短：doing 多表主动或进行，done 多表被动或完成。",
+  "keywords": ["现在分词", "过去分词", "压缩定语", "分词状语", "长句"],
+  "rule": {
+    "whatItDoes": "在不另起从句的情况下，给名词或整句补上动作信息。",
+    "howItWorks": "名词后或前可用 doing/done 作定语。句首分词状语要和主句主语一致，否则会悬空。",
+    "commonPitfall": "不要写出 Walking to the station, the rain started。走路的应是人，不是雨。分词主语必须对得上。"
+  },
+  "sentences": [
+    {
+      "sentence": "The woman standing beside the ticket machine needs a paper map.",
+      "reading": "standing 现在分词作定语，修饰 woman。",
+      "translation": "站在售票机旁的那位女士需要一张纸质地图。",
+      "formTag": "基础肯定",
+      "note": "doing 定语相当于 who is standing。"
+    },
+    {
+      "sentence": "We did not use the chairs stacked in the damp hallway.",
+      "reading": "stacked 过去分词作定语，表被动。",
+      "translation": "我们没有使用堆在潮湿走廊里的那些椅子。",
+      "formTag": "否定",
+      "note": "done 定语相当于 that were stacked。"
+    },
+    {
+      "sentence": "Have you seen the notice posted beside the broken elevator?",
+      "reading": "posted / broken 都是过去分词定语。",
+      "translation": "你看到贴在故障电梯旁的通知了吗？",
+      "formTag": "疑问",
+      "note": "过去分词把“被贴上/坏掉”压缩进名词。"
+    },
+    {
+      "sentence": "Hearing the ferry horn, the passengers waiting on the pier picked up their bags.",
+      "reading": "Hearing 句首状语；waiting 定语。",
+      "translation": "听到渡轮汽笛后，在码头等候的乘客拿起了行李。",
+      "formTag": "人称/时态变换",
+      "note": "句首 doing 的逻辑主语必须是 passengers。"
+    },
+    {
+      "sentence": "Built in 1928, the stone library still holds the town archive.",
+      "reading": "Built 过去分词状语，表被动来源。",
+      "translation": "这座石砌图书馆建于 1928 年，至今仍保存着镇档案馆。",
+      "formTag": "人称/时态变换",
+      "note": "done 状语压缩被动背景信息。"
+    },
+    {
+      "sentence": "The notes written after the meeting explain what the team decided to postpone.",
+      "reading": "written 定语；what 从句；decided to postpone。",
+      "translation": "会后写下的笔记说明了团队决定推迟什么。",
+      "formTag": "语法叠加",
+      "note": "叠上第 13、14 周：分词定语 + 名词性从句 + 不定式。"
+    },
+    {
+      "sentence": "Although tired, she kept labeling the boxes that had been left near the ramp.",
+      "reading": "Although tired 省略分词结构；left 过去分词。",
+      "translation": "尽管累了，她仍继续给留在坡道旁的箱子贴标签。",
+      "formTag": "语法叠加",
+      "note": "叠上第 12 周让步，分词可进一步压缩从句。"
+    },
+    {
+      "sentence": "Running late, I grabbed a sandwich and jumped on the bus.",
+      "reading": "Running late 口语分词状语。",
+      "translation": "眼看要迟到，我抓了个三明治就跳上了公交。",
+      "formTag": "口语高频",
+      "note": "口语叙事常用分词开头，快速交代状态。"
+    },
+    {
+      "sentence": "Walking home through the wet market, I noticed a stall selling roasted chestnuts.",
+      "reading": "Walking 状语；selling 定语。",
+      "translation": "穿过湿漉漉的市场走回家时，我注意到一个卖糖炒栗子的摊位。",
+      "formTag": "日记第一人称",
+      "note": "日记可用分词把路上的观察压进一句。"
+    },
+    {
+      "sentence": "Compressed with participles, a long sentence can keep the main verb visible while still carrying background, cause, and completed detail.",
+      "reading": "Compressed 句首过去分词；visible 表语。",
+      "translation": "用分词压缩后，长句仍能让主要动词保持可见，同时带上背景、原因和已完成的细节。",
+      "formTag": "书面/长句",
+      "note": "书面压缩的目标是保住主动作，不是把句子写得更绕。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读分词句时先确认动作是谁发出的；对不上就改回完整从句。",
+    "diaryPrompts": [
+      "用一个 doing 开头，写你边走边注意到的事。",
+      "用一个 done 定语，描述一件已经完成或被处理过的物品。"
+    ]
+  }
+}

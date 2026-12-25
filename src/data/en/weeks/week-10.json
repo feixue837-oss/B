@@ -1,0 +1,92 @@
+{
+  "week": 10,
+  "slug": "week-10",
+  "stage": 2,
+  "title": "there be 存在句与 it 形式主语（解决中式“有 / 觉得”直译）",
+  "summary": "英语说“某处有某物”用 there be；说“做某事很难/很重要”常用 it 先占主语位。",
+  "keywords": ["there be", "存在句", "it 形式主语", "形式宾语", "中式直译"],
+  "rule": {
+    "whatItDoes": "避免把中文的“有”和“觉得”直接搬成 have 或 I feel。",
+    "howItWorks": "There is/are + 名词 + 地点。It is + 形容词 + to do / that 从句。真正的信息在后面。",
+    "commonPitfall": "不要说 There have a bank，也不要说 I am difficult to finish this。存在用 there，评价一件事用 it。"
+  },
+  "sentences": [
+    {
+      "sentence": "There is a narrow staircase behind the bakery that leads to the roof.",
+      "reading": "There is 后接单数 staircase。",
+      "translation": "面包店后面有一段通往屋顶的窄楼梯。",
+      "formTag": "基础肯定",
+      "note": "there be 先报存在，再补地点和修饰。"
+    },
+    {
+      "sentence": "There are no clean towels left in the guest bathroom.",
+      "reading": "There are no 复数否定存在。",
+      "translation": "客房浴室里已经没有干净毛巾了。",
+      "formTag": "否定",
+      "note": "否定存在用 there be + no / not any。"
+    },
+    {
+      "sentence": "Is it safe to cross the river after this much rain?",
+      "reading": "Is it 形式主语提前；真正主语是 to cross。",
+      "translation": "下了这么多雨之后，过河安全吗？",
+      "formTag": "疑问",
+      "note": "评价一件事时，疑问把 Is it 提前。"
+    },
+    {
+      "sentence": "There were fewer visitors yesterday, but there will be a long line tomorrow.",
+      "reading": "were 过去存在；will be 将来存在。",
+      "translation": "昨天游客更少，但明天会排长队。",
+      "formTag": "人称/时态变换",
+      "note": "there be 的 be 随时态和单复数变化。"
+    },
+    {
+      "sentence": "It took the night crew two hours to reopen the flooded entrance.",
+      "reading": "It took 形式主语；真正内容是 to reopen。",
+      "translation": "夜班人员花了两个小时才重新打开被淹的入口。",
+      "formTag": "人称/时态变换",
+      "note": "It takes someone time to do 是高频形式主语。"
+    },
+    {
+      "sentence": "It is easier to revise the outline now than to rewrite the whole chapter later.",
+      "reading": "It is easier to A than to B。",
+      "translation": "现在改提纲，比以后重写整章更容易。",
+      "formTag": "语法叠加",
+      "note": "叠上第 9 周比较级：easier ... than。"
+    },
+    {
+      "sentence": "There has been a delay on the coastal line, so it is better to take the inland bus.",
+      "reading": "There has been 完成存在；it is better 评价建议。",
+      "translation": "沿海线路已经出现延误，所以改坐内陆公交更好。",
+      "formTag": "语法叠加",
+      "note": "叠上第 7 周完成时，存在句也可完成。"
+    },
+    {
+      "sentence": "There's no way I'm waiting another hour. It's ridiculous.",
+      "reading": "There's 缩约；It's ridiculous 评价整件事。",
+      "translation": "我绝不可能再等一个小时。这太离谱了。",
+      "formTag": "口语高频",
+      "note": "口语 There's no way / It's ridiculous 极常见。"
+    },
+    {
+      "sentence": "I found it hard to focus, because there was construction noise under my window.",
+      "reading": "found it hard 形式宾语；there was 存在原因。",
+      "translation": "我发现很难集中注意力，因为窗下有施工噪音。",
+      "formTag": "日记第一人称",
+      "note": "find it + 形容词 + to do 是日记里常用的形式宾语。"
+    },
+    {
+      "sentence": "In public guidance, it is useful to state whether there is an alternative route before listing detailed restrictions.",
+      "reading": "it is useful to state；whether there is 存在判断。",
+      "translation": "在公共指引里，先说明是否有替代路线，再列出详细限制，会更有用。",
+      "formTag": "书面/长句",
+      "note": "书面说明常先用 it 评价，再用 there be 交代是否存在。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读 there be 时先报存在，再报地点；it 句把真正动作放到后面。",
+    "diaryPrompts": [
+      "写你房间或路上“有什么”，必须用 there be。",
+      "写一件你觉得难或值得做的事，用 It is ... to ..."
+    ]
+  }
+}

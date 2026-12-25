@@ -1,0 +1,92 @@
+{
+  "week": 3,
+  "slug": "week-03",
+  "stage": 1,
+  "title": "名词单复数与冠词直觉（a / the / 零冠词的核心区别）",
+  "summary": "冠词不是装饰。a 是第一次拿出一个，the 是双方都知道的那个，零冠词常用于泛指复数或不可数概念。",
+  "keywords": ["单复数", "a/an", "the", "零冠词", "可数不可数"],
+  "rule": {
+    "whatItDoes": "帮你决定名词前面要不要加冠词，以及名词该不该变复数。",
+    "howItWorks": "第一次提到的单数可数名词用 a/an；双方能定位的用 the；泛指一类事物时，复数和不可数名词常常什么都不加。",
+    "commonPitfall": "不要逢名词就加 the，也不要说 informations 或 a furniture。中文没有冠词，英语却靠它区分“一个”和“那个”。"
+  },
+  "sentences": [
+    {
+      "sentence": "A courier left a damp package beside the reception desk.",
+      "reading": "A courier 首次出现；the reception desk 是场景里已知的那张桌子。",
+      "translation": "一名快递员把一个潮湿的包裹放在前台旁边。",
+      "formTag": "基础肯定",
+      "note": "第一次出现用 a，场景里已知的地点用 the。"
+    },
+    {
+      "sentence": "We do not need sugar in this tea, but we need the lemon on the counter.",
+      "reading": "sugar 不可数零冠词；the lemon 是特定那一个。",
+      "translation": "这茶不用加糖，但我们需要台面上的那个柠檬。",
+      "formTag": "否定",
+      "note": "不可数泛指用零冠词，特定物品用 the。"
+    },
+    {
+      "sentence": "Are the spare keys still in a drawer near the window?",
+      "reading": "the spare keys 特指备用钥匙；a drawer 不确定是哪一个抽屉。",
+      "translation": "备用钥匙还在靠窗的某个抽屉里吗？",
+      "formTag": "疑问",
+      "note": "复数特指仍用 the；不确定的单数地点用 a。"
+    },
+    {
+      "sentence": "Children need sleep, and a tired child rarely finishes homework well.",
+      "reading": "Children 泛指零冠词；a tired child 拿出一类中的一个。",
+      "translation": "孩子需要睡眠，而一个疲惫的孩子很少能把作业做好。",
+      "formTag": "人称/时态变换",
+      "note": "复数泛指不加冠词，单数泛指要加 a。"
+    },
+    {
+      "sentence": "The information on those posters was outdated after the venue changed.",
+      "reading": "information 不可数，动词用 was；posters 复数。",
+      "translation": "场地更换后，那些海报上的信息已经过时。",
+      "formTag": "人称/时态变换",
+      "note": "不可数名词即使前面有 the，动词仍按单数处理。"
+    },
+    {
+      "sentence": "She bought a used bike, and the bike now waits by the station stairs.",
+      "reading": "先 a used bike，再次提到变成 the bike。",
+      "translation": "她买了一辆二手自行车，那辆车现在停在车站楼梯旁。",
+      "formTag": "语法叠加",
+      "note": "叠上第 2 周过去时：首次 a，回指 the。"
+    },
+    {
+      "sentence": "Does the night bus stop near a pharmacy that stays open after midnight?",
+      "reading": "the night bus 特指；a pharmacy 泛指任意一家符合条件的药店。",
+      "translation": "夜班公交会停在午夜后仍营业的某家药店附近吗？",
+      "formTag": "语法叠加",
+      "note": "疑问句里同时出现特指 the 和不定指 a。"
+    },
+    {
+      "sentence": "Got a minute? The printer's jammed again.",
+      "reading": "Got a minute 省主语；The printer 是双方都知道的那台。",
+      "translation": "有空吗？打印机又卡纸了。",
+      "formTag": "口语高频",
+      "note": "口语里 a minute 表示“一会儿”，the printer 指向现场设备。"
+    },
+    {
+      "sentence": "I packed an umbrella, but I left the charger on a cafe table.",
+      "reading": "an umbrella 首次；the charger 是我的那一个；a cafe table 不确定哪张桌。",
+      "translation": "我带了伞，却把充电器落在一张咖啡馆桌子上。",
+      "formTag": "日记第一人称",
+      "note": "日记里用冠词区分“随便一个”和“我的那个”。"
+    },
+    {
+      "sentence": "In public notices, writers use the for shared landmarks and zero article for general advice such as patience or silence.",
+      "reading": "the for shared landmarks；zero article 修饰 advice 类抽象名词。",
+      "translation": "在公共告示里，作者用 the 指共享地标，对耐心、安静这类一般建议则用零冠词。",
+      "formTag": "书面/长句",
+      "note": "书面语里冠词选择本身就是信息。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时把 a 读轻，把 the 读清楚；零冠词的名词不要额外加“一个”。",
+    "diaryPrompts": [
+      "写你今天第一次拿到的一件东西，再写后来再次提到它。",
+      "写一个不可数名词，比如时间、建议或天气，注意不要加 a。"
+    ]
+  }
+}

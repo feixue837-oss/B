@@ -1,0 +1,92 @@
+{
+  "week": 16,
+  "slug": "week-16",
+  "stage": 4,
+  "title": "条件句与虚拟语气（真实假设 vs 与事实相反）",
+  "summary": "真实条件谈可能发生的事；虚拟条件谈与现在或过去事实相反的想象。",
+  "keywords": ["真实条件", "虚拟语气", "if", "would", "had done"],
+  "rule": {
+    "whatItDoes": "区分“如果发生就怎样”和“如果当初不是这样就怎样”。",
+    "howItWorks": "真实条件：if + 现在，主句 will/can。与现在相反：if + 过去，主句 would。与过去相反：if + had done，主句 would have done。",
+    "commonPitfall": "不要在虚拟 if 从句里用 would。也不要把真实可能说成 If I were，除非你真的在做与事实相反的假设。"
+  },
+  "sentences": [
+    {
+      "sentence": "If the bakery still has rye bread, I will buy a loaf for breakfast.",
+      "reading": "真实条件：has / will buy。",
+      "translation": "如果面包店还有黑麦面包，我就买一条当早饭。",
+      "formTag": "基础肯定",
+      "note": "真实可能：if 现在时，主句 will。"
+    },
+    {
+      "sentence": "If I were not on call tonight, I would join the riverside walk.",
+      "reading": "If I were 虚拟；would join 想象结果。",
+      "translation": "如果我今晚不用待命，我就会去河边散步。",
+      "formTag": "否定",
+      "note": "与现在事实相反：were not / would。"
+    },
+    {
+      "sentence": "What would you do if the last train left without you?",
+      "reading": "would 提前；if 从句用过去 left。",
+      "translation": "如果末班车没等你就开走了，你会怎么办？",
+      "formTag": "疑问",
+      "note": "虚拟疑问把 would 放到句首。"
+    },
+    {
+      "sentence": "If she had checked the weather, she would have packed a warmer coat.",
+      "reading": "had checked / would have packed 过去虚拟。",
+      "translation": "如果她当时看了天气，她就会带一件更暖的外套。",
+      "formTag": "人称/时态变换",
+      "note": "与过去相反：had done / would have done。"
+    },
+    {
+      "sentence": "If they arrive before six, the kitchen can still serve hot soup.",
+      "reading": "真实条件：arrive / can serve。",
+      "translation": "如果他们六点前到，厨房还能供应热汤。",
+      "formTag": "人称/时态变换",
+      "note": "真实条件主句也可用 can，不只 will。"
+    },
+    {
+      "sentence": "If the notes written last night were clearer, the new intern would not need to ask the same question again.",
+      "reading": "written 分词；were clearer 虚拟；would not need to ask。",
+      "translation": "如果昨晚写的笔记更清楚，新实习生就不必再问同一个问题。",
+      "formTag": "语法叠加",
+      "note": "叠上第 14、15 周：分词定语 + 不定式，放进虚拟条件。"
+    },
+    {
+      "sentence": "I would have called you if I had known that the ferry was delayed.",
+      "reading": "would have called / had known / that 从句。",
+      "translation": "如果我当时知道渡轮延误了，我就会给你打电话。",
+      "formTag": "语法叠加",
+      "note": "叠上第 13 周 that 从句，放进过去虚拟。"
+    },
+    {
+      "sentence": "If I were you, I'd skip the dessert. It's huge.",
+      "reading": "If I were you 固定建议；I'd 缩约。",
+      "translation": "我要是你，就不吃甜点了。它太大了。",
+      "formTag": "口语高频",
+      "note": "If I were you 是口语里最常见的虚拟建议。"
+    },
+    {
+      "sentence": "If I had left ten minutes earlier, I would not have missed the opening remarks.",
+      "reading": "过去虚拟，表达事后遗憾。",
+      "translation": "如果我早走十分钟，就不会错过开场发言。",
+      "formTag": "日记第一人称",
+      "note": "日记可用过去虚拟写遗憾和反思。"
+    },
+    {
+      "sentence": "Policy drafts separate real conditions, which trigger action, from counterfactual warnings that explain what would have happened without the rule.",
+      "reading": "which 定语从句；what 名词性从句；would have happened。",
+      "translation": "规章草案会把触发行动的真实条件，与解释“若无此规则本会发生什么”的反事实警告分开。",
+      "formTag": "书面/长句",
+      "note": "书面文本里，真实条件和虚拟警告承担不同功能。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读时先判断是真实可能还是相反假设；虚拟 if 从句不要出现 would。",
+    "diaryPrompts": [
+      "写一个明天可能发生的真实条件。",
+      "写一个与今天事实相反的想象：如果……我就会……"
+    ]
+  }
+}

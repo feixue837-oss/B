@@ -1,0 +1,92 @@
+{
+  "week": 9,
+  "slug": "week-09",
+  "stage": 2,
+  "title": "形容词 / 副词的比较级、最高级与程度修饰",
+  "summary": "比较是在两者之间拉开差距，最高级是在一组里选出顶端。程度词负责告诉读者差多少。",
+  "keywords": ["比较级", "最高级", "as...as", "much/far", "程度副词"],
+  "rule": {
+    "whatItDoes": "让描述有尺度：更快、更安静、最稳妥，或者几乎一样。",
+    "howItWorks": "短词加 -er/-est，长词用 more/most。比较对象用 than；同等用 as...as；程度可用 much、far、slightly、almost。",
+    "commonPitfall": "不要说 more better 或 the most tallest。副词修饰动词时，不要误用形容词，比如 run quick 应是 run quickly。"
+  },
+  "sentences": [
+    {
+      "sentence": "The riverside path is quieter than the market street after sunset.",
+      "reading": "quieter than 两者比较。",
+      "translation": "日落后，河边小路比市场街更安静。",
+      "formTag": "基础肯定",
+      "note": "比较级 + than 连接两个比较对象。"
+    },
+    {
+      "sentence": "This draft is not as clear as the version you sent on Monday.",
+      "reading": "not as clear as 否定同等。",
+      "translation": "这稿不如你周一发来的那版清楚。",
+      "formTag": "否定",
+      "note": "not as ... as 表示没有达到同等程度。"
+    },
+    {
+      "sentence": "Which route is the safest after heavy rain?",
+      "reading": "the safest 最高级，范围是可选路线。",
+      "translation": "大雨过后哪条路线最安全？",
+      "formTag": "疑问",
+      "note": "最高级前通常有 the，并暗示一个比较范围。"
+    },
+    {
+      "sentence": "She speaks more slowly when she explains a new tool to beginners.",
+      "reading": "more slowly 修饰动词 speaks。",
+      "translation": "她给新手讲解新工具时会说得更慢。",
+      "formTag": "人称/时态变换",
+      "note": "副词比较级修饰动作方式，不是修饰名词。"
+    },
+    {
+      "sentence": "Of the three clinics, the one near the canal opens the earliest.",
+      "reading": "the earliest 最高级副词。",
+      "translation": "三家诊所里，运河边那家开门最早。",
+      "formTag": "人称/时态变换",
+      "note": "最高级也可修饰动作时间，范围用 Of 引出。"
+    },
+    {
+      "sentence": "The repaired hinge feels much smoother than it did before the carpenter arrived.",
+      "reading": "much smoother 程度加强；did 代替 felt。",
+      "translation": "修好的铰链比木匠来之前顺滑多了。",
+      "formTag": "语法叠加",
+      "note": "叠上第 8 周过去分词 repaired，再用 much 加强比较。"
+    },
+    {
+      "sentence": "We have taken the longer trail twice, but the shorter one is far steeper.",
+      "reading": "have taken 完成时；far steeper 程度差很大。",
+      "translation": "较长的那条步道我们走过两次，但较短的那条陡得多。",
+      "formTag": "语法叠加",
+      "note": "叠上第 7 周完成时，比较级前用 far 加强。"
+    },
+    {
+      "sentence": "Way better. This seat's slightly closer to the exit.",
+      "reading": "Way better 口语加强；slightly closer 轻微比较。",
+      "translation": "好多了。这个座位离出口稍微近一点。",
+      "formTag": "口语高频",
+      "note": "口语用 way / slightly 快速标出差距大小。"
+    },
+    {
+      "sentence": "I felt less anxious after the walk, and I slept more deeply than usual.",
+      "reading": "less anxious 形容词比较；more deeply 副词比较。",
+      "translation": "散步后我没那么焦虑了，也比平时睡得更沉。",
+      "formTag": "日记第一人称",
+      "note": "日记可用比较级写状态变化，不必每次都出现 than。"
+    },
+    {
+      "sentence": "Careful reviewers mark the strongest claim in a paragraph and then check whether the evidence is sufficient rather than merely louder.",
+      "reading": "the strongest claim；sufficient rather than louder 是程度判断。",
+      "translation": "细心的审稿人会标出一段里最强的主张，然后检查证据是否充分，而不是只看它是否更响亮。",
+      "formTag": "书面/长句",
+      "note": "书面比较不只比大小，也比“够不够”。"
+    }
+  ],
+  "microOutput": {
+    "shadowingTip": "跟读比较句时把 than 两边的对象都读清楚；程度词 much/slightly 决定语气。",
+    "diaryPrompts": [
+      "比较今天两个地方或两段时间，哪一个更适合你？",
+      "写一件“几乎一样”或“差很多”的事，用 as...as 或 much。"
+    ]
+  }
+}
