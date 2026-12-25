@@ -198,6 +198,34 @@
       "dailySentence": "これが正義なのでしょうか。もしそうなら、私はその方針には従えません。",
       "dailyReading": "これがせいぎなのでしょうか。もしそうなら、わたしはそのほうしんにはしたがえません。",
       "dailyTranslation": "这就是正义吗。如果是这样，我无法服从这个方针。"
+    },
+    {
+      "id": "gc-15",
+      "sceneTag": "情绪独白",
+      "jlptLevel": "N5",
+      "relatedWeek": 3,
+      "grammarPoint": "な形容词否定与过去",
+      "animeSentence": "この街はもう安全じゃない。昨日までは穏やかだったのに。",
+      "animeReading": "このまちはもうあんぜんじゃない。きのうまではおだやかだったのに。",
+      "animeTranslation": "这座城已经不安全了。明明昨天还很平静。",
+      "toneNote": "じゃない是否定简体，のに带出落差。情绪独白里很常见。",
+      "dailySentence": "この街はもう安全ではありません。昨日までは穏やかでした。",
+      "dailyReading": "このまちはもうあんぜんではありません。きのうまではおだやかでした。",
+      "dailyTranslation": "这座城已经不安全了。昨天为止还很平静。"
+    },
+    {
+      "id": "gc-16",
+      "sceneTag": "情绪独白",
+      "jlptLevel": "N4",
+      "relatedWeek": 15,
+      "grammarPoint": "てみる（试着做）",
+      "animeSentence": "逃げる前に、一度だけ確かめてみる。後悔はしたくない。",
+      "animeReading": "にげるまえに、いちどだけたしかめてみる。こうかいはしたくない。",
+      "animeTranslation": "逃走之前，只确认一次。我不想后悔。",
+      "toneNote": "てみる表示试着做。简体独白很冲，现实里改成ます。",
+      "dailySentence": "離れる前に、一度だけ確認してみます。後悔はしたくありません。",
+      "dailyReading": "はなれるまえに、いちどだけかくにんしてみます。こうかいはしたくありません。",
+      "dailyTranslation": "离开之前，我先确认一次。我不想后悔。"
     }
   ]
 }

@@ -109,7 +109,7 @@ export const animeSeriesSchema = z.object({
   id: animeSeriesIdSchema,
   title: z.string().min(2),
   titleJa: z.string().min(2),
-  items: z.array(animeItemSchema).min(12).max(15),
+  items: z.array(animeItemSchema).min(12).max(24),
 });
 
 export const animeMetaSchema = z.object({

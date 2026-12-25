@@ -116,7 +116,7 @@ const animeSeriesSchema = z.object({
   id: z.enum(['conan', 'wuthering-waves', 'guilty-crown']),
   title: z.string().min(2),
   titleJa: z.string().min(2),
-  items: z.array(animeItemSchema).min(12).max(15),
+  items: z.array(animeItemSchema).min(12).max(24),
 });
 
 const dataRoot = join(process.cwd(), 'src/data');
@@ -191,6 +191,7 @@ try {
   const animeMeta = animeMetaSchema.parse(JSON.parse(readFileSync(join(animeDir, 'meta.json'), 'utf8')));
   const seriesFiles = ['conan.json', 'wuthering-waves.json', 'guilty-crown.json'];
   const seenIds = new Set();
+  const weekCounts = Array.from({ length: 20 }, () => 0);
   for (const file of seriesFiles) {
     const series = animeSeriesSchema.parse(JSON.parse(readFileSync(join(animeDir, file), 'utf8')));
     const expectedId = file.replace(/\.json$/, '');
@@ -209,15 +210,21 @@ try {
       if (!item.animeTranslation.trim() || !item.dailyTranslation.trim()) {
         errors.push(`ja/anime/${file} ${item.id}: empty translation`);
       }
+      weekCounts[item.relatedWeek - 1] += 1;
     });
     animeItemCount += series.items.length;
   }
+  weekCounts.forEach((count, index) => {
+    if (count < 2) {
+      errors.push(`ja/anime: week ${index + 1} needs at least 2 anime cards, found ${count}`);
+    }
+  });
 } catch (error) {
   errors.push(`ja/anime: ${error instanceof Error ? error.message : String(error)}`);
 }
 
-if (animeItemCount < 36 || animeItemCount > 45) {
-  errors.push(`expected 36-45 anime comparison cards, found ${animeItemCount}`);
+if (animeItemCount < 40 || animeItemCount > 72) {
+  errors.push(`expected 40-72 anime comparison cards, found ${animeItemCount}`);
 }
 
 if (errors.length) {

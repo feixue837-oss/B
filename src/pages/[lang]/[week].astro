@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAnimeItemsForWeek } from '../../lib/anime';
 import { getAllWeekParams, getLanguage, getWeek, getWeeks } from '../../lib/data';
-import { languagePath, weekPath } from '../../lib/paths';
+import { animePath, languagePath, weekPath } from '../../lib/paths';
 
 export function getStaticPaths() {
   return getAllWeekParams().map((item) => ({
@@ -19,6 +20,7 @@ const stage = language.stages.find((item) => item.id === week.stage);
 const prev = week.week > 1 ? weekPath(language.id, week.week - 1) : languagePath(language.id);
 const next = week.week < weeks.length ? weekPath(language.id, week.week + 1) : languagePath(language.id);
 const storeKey = `${language.id}:${week.slug}`;
+const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
 ---
 <BaseLayout title={`第 ${week.week} 周 · ${week.title}`} current={language.id} description={week.summary}>
   <article class={`stage-${week.stage}`} data-study-page data-store-key={storeKey} data-speech-lang={language.speechLang}>
@@ -80,6 +82,52 @@ const storeKey = `${language.id}:${week.slug}`;
         ))}
       </div>
     </section>
+
+    {animeItems.length > 0 && (
+      <section class="panel anime-week-section" style="margin-top:18px" data-anime-week-section>
+        <p class="kicker">动漫语境对照</p>
+        <h2>本周语法的动漫说法与日常说法</h2>
+        <p class="muted">先听角色口吻，再立刻换成现实里能说出口的句子。读音和中文跟随上方开关。</p>
+        <p class="toolbar">
+          <a class="btn" href={animePath()}>查看全部动漫语境例句</a>
+        </p>
+        <div class="anime-list">
+          {animeItems.map((item) => (
+            <article class="anime-card" data-anime-week-card data-item-id={item.id}>
+              <div class="anime-block anime-register">
+                <div class="sentence-head">
+                  <div class="chip-row">
+                    <span class="chip">{item.seriesTitle}</span>
+                    <span class="chip">{item.sceneTag}</span>
+                    <span class={`jlpt-badge jlpt-${item.jlptLevel.toLowerCase()}`}>JLPT {item.jlptLevel}</span>
+                    <span class="chip">{item.grammarPoint}</span>
+                  </div>
+                  <button class="icon-btn no-print" type="button" data-speak={item.animeSentence} aria-label="朗读动漫语境句">朗读</button>
+                </div>
+                <p class="kicker">动漫语境版</p>
+                <p class="sentence-text">{item.animeSentence}</p>
+                <p class="reading" data-reading>{item.animeReading}</p>
+                <p class="translation" data-translation>{item.animeTranslation}</p>
+                <p class="note">{item.toneNote}</p>
+              </div>
+              <div class="anime-block daily-register">
+                <div class="sentence-head">
+                  <p class="kicker">现实日常对照版</p>
+                  <button class="icon-btn no-print" type="button" data-speak={item.dailySentence} aria-label="朗读现实日常句">朗读</button>
+                </div>
+                <p class="sentence-text">{item.dailySentence}</p>
+                <p class="reading" data-reading>{item.dailyReading}</p>
+                <p class="translation" data-translation>{item.dailyTranslation}</p>
+              </div>
+              <label class="mastered no-print">
+                <input type="checkbox" data-anime-mastered={item.id} />
+                已掌握
+              </label>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="scratchpad panel" style="margin-top:18px">
       <h2>本周日记微输出</h2>
@@ -185,6 +233,26 @@ const storeKey = `${language.id}:${week.slug}`;
 
     document.querySelectorAll('[data-speak]').forEach((button) => {
       button.addEventListener('click', () => speak(button.getAttribute('data-speak') || ''));
+    });
+
+    const ANIME_MASTER_KEY = `${STORE}:anime-mastered`;
+    function readAnimeMastered() {
+      try {
+        return JSON.parse(localStorage.getItem(ANIME_MASTER_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+    const animeMastered = readAnimeMastered();
+    document.querySelectorAll('[data-anime-mastered]').forEach((input) => {
+      const id = input.getAttribute('data-anime-mastered');
+      input.checked = Boolean(animeMastered[id]);
+      input.addEventListener('change', () => {
+        const current = readAnimeMastered();
+        if (input.checked) current[id] = true;
+        else delete current[id];
+        localStorage.setItem(ANIME_MASTER_KEY, JSON.stringify(current));
+      });
     });
   }
 </script>

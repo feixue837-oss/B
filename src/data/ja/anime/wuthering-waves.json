@@ -198,6 +198,76 @@
       "dailySentence": "この霧に入ると通信が途切れます。ですから、先に合図を決めておきましょう。",
       "dailyReading": "このきりにはいるとつうしんがとぎれます。ですから、さきにあいずをきめておきましょう。",
       "dailyTranslation": "一进入这片雾，通讯就会中断。所以我们先把暗号定好吧。"
+    },
+    {
+      "id": "wuwa-15",
+      "sceneTag": "剧情抉择",
+      "jlptLevel": "N5",
+      "relatedWeek": 2,
+      "grammarPoint": "で / と / へ（场所、同伴、方向）",
+      "animeSentence": "漂泊者は港で仲間と会い、灯台へ向かった。",
+      "animeReading": "ひょうはくしゃはみなとでなかまとあい、とうだいへむかった。",
+      "animeTranslation": "漂泊者在港口和同伴会合，然后朝灯塔去了。",
+      "toneNote": "で标动作场所，と标同伴，へ标方向。简体过去形适合剧情叙述。",
+      "dailySentence": "お客様は港で案内の方と会い、灯台へ向かいました。",
+      "dailyReading": "おきゃくさまはみなとであんないのかたとあい、とうだいへむかいました。",
+      "dailyTranslation": "客人在港口和向导会合，然后前往灯塔。"
+    },
+    {
+      "id": "wuwa-16",
+      "sceneTag": "战斗觉悟",
+      "jlptLevel": "N5",
+      "relatedWeek": 4,
+      "grammarPoint": "いる / ある（存在与数量）",
+      "animeSentence": "灯台の下に負傷者が三人いる。薬はまだ二つある。",
+      "animeReading": "とうだいのしたにふしょうしゃがさんにんいる。くすりはまだふたつある。",
+      "animeTranslation": "灯塔下面有三名伤员。药还剩两份。",
+      "toneNote": "人对いる、物对ある。数量词放在动词前，存在地点用に。",
+      "dailySentence": "灯台の下にけが人が三人います。薬はまだ二つあります。",
+      "dailyReading": "とうだいのしたにけがにんがさんにんいます。くすりはまだふたつあります。",
+      "dailyTranslation": "灯塔下面有三名伤者。药还剩两份。"
+    },
+    {
+      "id": "wuwa-17",
+      "sceneTag": "剧情抉择",
+      "jlptLevel": "N5",
+      "relatedWeek": 8,
+      "grammarPoint": "动词修饰名词",
+      "animeSentence": "昨夜灯台に残っていた周波数は、今もまだ消えていない。",
+      "animeReading": "さくやとうだいにのこっていたしゅうはすうは、いまもまだきえていない。",
+      "animeTranslation": "昨晚留在灯塔上的频率，现在也还没消失。",
+      "toneNote": "残っていた周波数把修饰信息挂在名词前，不用关系代词。",
+      "dailySentence": "昨夜灯台に残っていた信号は、現在も消えていません。",
+      "dailyReading": "さくやとうだいにのこっていたしんごうは、げんざいもきえていません。",
+      "dailyTranslation": "昨晚留在灯塔上的信号，现在也还没有消失。"
+    },
+    {
+      "id": "wuwa-18",
+      "sceneTag": "同伴羁绊",
+      "jlptLevel": "N4",
+      "relatedWeek": 13,
+      "grammarPoint": "自动词 / 他动词配对",
+      "animeSentence": "窓が閉まっている。さっき私が閉めた窓だ。",
+      "animeReading": "まどがしまっている。さっきわたしがしめたまどだ。",
+      "animeTranslation": "窗户关着。这是我刚才关上的那扇窗。",
+      "toneNote": "閉まる是自动词，閉める是他动词。だ把判断收束。",
+      "dailySentence": "窓が閉まっています。先ほど私が閉めた窓です。",
+      "dailyReading": "まどがしまっています。さきほどわたしがしめたまどです。",
+      "dailyTranslation": "窗户关着。这是我刚才关上的那扇窗。"
+    },
+    {
+      "id": "wuwa-19",
+      "sceneTag": "战斗觉悟",
+      "jlptLevel": "N3",
+      "relatedWeek": 20,
+      "grammarPoint": "まず / 次に / 最後に",
+      "animeSentence": "まず安全な道を選び、次に合図を決める。最後に、全員で灯台へ向かう。",
+      "animeReading": "まずあんぜんなみちをえらび、つぎにあいずをきめる。さいごに、ぜんいんでとうだいへむかう。",
+      "animeTranslation": "先选安全的路，再定暗号。最后大家一起去灯塔。",
+      "toneNote": "まず/次に/最後に把行动串成一段，简体像任务简报。",
+      "dailySentence": "まず安全な道を選び、次に合図を決めます。最後に、全員で灯台へ向かいます。",
+      "dailyReading": "まずあんぜんなみちをえらび、つぎにあいずをきめます。さいごに、ぜんいんでとうだいへむかいます。",
+      "dailyTranslation": "先选安全的路，再定暗号。最后大家一起前往灯塔。"
     }
   ]
 }

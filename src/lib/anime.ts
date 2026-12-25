@@ -37,7 +37,9 @@ export function getAnimeSeries(): AnimeSeries[] {
   });
 }
 
-export function getAnimeItems(): Array<AnimeItem & { seriesId: AnimeSeries['id']; seriesTitle: string }> {
+export type AnimeCard = AnimeItem & { seriesId: AnimeSeries['id']; seriesTitle: string };
+
+export function getAnimeItems(): AnimeCard[] {
   return getAnimeSeries().flatMap((series) =>
     series.items.map((item) => ({
       ...item,
@@ -45,4 +47,26 @@ export function getAnimeItems(): Array<AnimeItem & { seriesId: AnimeSeries['id']
       seriesTitle: series.title,
     })),
   );
+}
+
+export function getAnimeItemsForWeek(weekNumber: number): AnimeCard[] {
+  return getAnimeItems().filter((item) => item.relatedWeek === weekNumber);
+}
+
+export function getAnimeWeekCoverage(): Map<number, { count: number; seriesTitles: string[] }> {
+  const coverage = new Map<number, { count: number; seriesTitles: string[] }>();
+  for (let week = 1; week <= 20; week += 1) {
+    coverage.set(week, { count: 0, seriesTitles: [] });
+  }
+
+  for (const item of getAnimeItems()) {
+    const entry = coverage.get(item.relatedWeek);
+    if (!entry) continue;
+    entry.count += 1;
+    if (!entry.seriesTitles.includes(item.seriesTitle)) {
+      entry.seriesTitles.push(item.seriesTitle);
+    }
+  }
+
+  return coverage;
 }

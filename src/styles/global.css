@@ -398,6 +398,15 @@ button[aria-pressed="true"], .chip.is-active {
   color: inherit;
 }
 
+.anime-week-section {
+  border-top: 4px solid var(--clay);
+}
+
+.anime-chip {
+  background: var(--clay-soft);
+  color: var(--clay);
+}
+
 @media (max-width: 860px) {
   .pillars, .lang-grid, .habit-grid, .rule-grid, .week-card, .series-grid {
     grid-template-columns: 1fr;
