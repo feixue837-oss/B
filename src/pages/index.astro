@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLanguages, getWeeks } from '../lib/data';
-import { languagePath, weekPath } from '../lib/paths';
+import { animePath, languagePath, weekPath } from '../lib/paths';
 
 const languages = getLanguages().map((language) => ({
   ...language,
@@ -53,6 +53,16 @@ const languages = getLanguages().map((language) => ({
         </p>
       </article>
     ))}
+  </section>
+
+  <section class="panel" style="margin-top:22px">
+    <p class="kicker">日语加练</p>
+    <h2>动漫语境例句模块</h2>
+    <p class="muted">用柯南、鸣潮、罪恶王冠的典型场景对照语法：先听动漫语气，再换成现实日常说法，并跳回对应周次。</p>
+    <p class="toolbar">
+      <a class="btn primary" href={animePath()}>进入动漫例句</a>
+      <a class="btn" href={languagePath('ja')}>回到日语路线图</a>
+    </p>
   </section>
 
   <section class="panel" style="margin-top:22px">

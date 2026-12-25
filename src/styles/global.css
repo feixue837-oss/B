@@ -117,7 +117,7 @@ a:hover { color: var(--clay); }
 
 main { padding: 12px 0 64px; }
 
-.hero, .panel, .week-card, .sentence-card, .rule-box, .scratchpad, .habit-card {
+.hero, .panel, .week-card, .sentence-card, .rule-box, .scratchpad, .habit-card, .anime-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -149,10 +149,12 @@ h3 { font-size: 1.15rem; }
 
 .lead, .muted { color: var(--muted); }
 
-.pillars, .lang-grid, .habit-grid, .stage-grid, .rule-grid {
+.pillars, .lang-grid, .habit-grid, .stage-grid, .rule-grid, .series-grid {
   display: grid;
   gap: 14px;
 }
+
+.series-grid { grid-template-columns: repeat(3, 1fr); margin: 0 0 18px; }
 
 .pillars { grid-template-columns: repeat(4, 1fr); margin: 22px 0; }
 .lang-grid { grid-template-columns: repeat(2, 1fr); }
@@ -338,8 +340,63 @@ button[aria-pressed="true"], .chip.is-active {
 
 .hidden { display: none !important; }
 
+.view-switch { margin-bottom: 16px; }
+
+.callout, .callout-note {
+  border-left: 4px solid var(--clay);
+}
+
+.callout-note {
+  background: var(--clay-soft);
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.jlpt-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: white;
+}
+
+.jlpt-n5 { background: #2f6f62; }
+.jlpt-n4 { background: #3d5a80; }
+.jlpt-n3 { background: #7a4e6d; }
+
+.jlpt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.jlpt-section.jlpt-n5 { border-top: 4px solid #2f6f62; }
+.jlpt-section.jlpt-n4 { border-top: 4px solid #3d5a80; }
+.jlpt-section.jlpt-n3 { border-top: 4px solid #7a4e6d; }
+
+.anime-list { display: grid; gap: 14px; }
+
+.anime-card { padding: 16px; }
+
+.anime-block {
+  padding: 12px 0;
+}
+
+.anime-register { border-bottom: 1px dashed var(--line); }
+
+.daily-register { padding-bottom: 4px; }
+
+.anime-card .chip-row a.chip {
+  text-decoration: none;
+  color: inherit;
+}
+
 @media (max-width: 860px) {
-  .pillars, .lang-grid, .habit-grid, .rule-grid, .week-card {
+  .pillars, .lang-grid, .habit-grid, .rule-grid, .week-card, .series-grid {
     grid-template-columns: 1fr;
   }
 
@@ -354,8 +411,16 @@ button[aria-pressed="true"], .chip.is-active {
     width: min(var(--max), calc(100% - 20px));
   }
 
-  .hero, .panel, .lang-card, .week-card, .sentence-card {
+  .hero, .panel, .lang-card, .week-card, .sentence-card, .anime-card {
     padding: 14px;
+  }
+
+  .toolbar, .study-actions, .chip-row, .nav {
+    max-width: 100%;
+  }
+
+  input[type="search"] {
+    min-width: 0;
   }
 }
 
@@ -364,10 +429,11 @@ button[aria-pressed="true"], .chip.is-active {
   .site-header, .site-footer, .no-print, .study-actions, .habit-card, .toolbar {
     display: none !important;
   }
-  .hero, .panel, .sentence-card, .rule-box, .scratchpad {
+  .hero, .panel, .sentence-card, .rule-box, .scratchpad, .anime-card {
     box-shadow: none;
     break-inside: avoid;
   }
   .translation.is-hidden, .reading.is-hidden { display: block !important; }
+  [data-view-panel][hidden] { display: none !important; }
   a { color: black; text-decoration: none; }
 }

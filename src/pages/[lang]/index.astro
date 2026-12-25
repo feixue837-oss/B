@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLanguage, getLanguages, getWeeks } from '../../lib/data';
-import { weekPath } from '../../lib/paths';
+import { animePath, weekPath } from '../../lib/paths';
 
 export function getStaticPaths() {
   return getLanguages().map((language) => ({ params: { lang: language.id } }));
@@ -10,68 +10,151 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const language = getLanguage(lang!);
 const weeks = getWeeks(language.id);
+const isJapanese = language.id === 'ja';
+const jlpt = language.jlpt;
 ---
 <BaseLayout title={`${language.nameZh}语法骨架 · ${language.weeks} 周`} current={language.id}>
   <section class="hero">
     <p class="kicker">{language.nativeLabel} · {language.weeks} 周</p>
     <h1>{language.nameZh}语法骨架</h1>
-    <p class="lead">按四个阶段推进。可用阶段筛选、关键词搜索，并勾选已完成的周次。</p>
+    <p class="lead">
+      {isJapanese
+        ? '两套视图并存：功能主线按表达需要推进，JLPT 视图按 N5 → N4 → N3 核对考试覆盖。完成进度共用同一份本机记录。'
+        : '按四个阶段推进。可用阶段筛选、关键词搜索，并勾选已完成的周次。'}
+    </p>
+    {isJapanese && (
+      <p class="toolbar">
+        <a class="btn" href={animePath()}>打开动漫语境例句模块</a>
+      </p>
+    )}
   </section>
 
-  <div class="toolbar no-print" data-roadmap-toolbar>
-    <button type="button" class="chip is-active" data-stage-filter="all">全部阶段</button>
-    {language.stages.map((stage) => (
-      <button type="button" class="chip" data-stage-filter={String(stage.id)}>{stage.title}</button>
-    ))}
-    <label class="sr-only" for="week-search">搜索周次</label>
-    <input id="week-search" type="search" placeholder="搜索课题、关键词或例句功能…" data-week-search />
-  </div>
-
-  {language.stages.map((stage) => (
-    <section class={`panel stage-${stage.id}`} data-stage-section={stage.id} style="margin-bottom:16px">
-      <p class="stage-label">阶段 {stage.id}</p>
-      <h2>{stage.title}</h2>
-      <p class="muted">{stage.summary}</p>
+  {isJapanese && jlpt && (
+    <section class="panel view-switch no-print" data-ja-view-switch>
+      <p class="kicker">视图切换</p>
+      <div class="toolbar" role="tablist" aria-label="日语路线图视图">
+        <button type="button" class="chip is-active" data-view-mode="functional" role="tab" aria-selected="true">按表达功能（20 周主线）</button>
+        <button type="button" class="chip" data-view-mode="jlpt" role="tab" aria-selected="false">按 JLPT 分级（N5 → N4 → N3）</button>
+      </div>
+      <p class="muted">{jlpt.studyTip}</p>
     </section>
-  ))}
+  )}
 
-  <div class="week-list" data-week-list>
-    {weeks.map((week) => {
-      const stage = language.stages.find((item) => item.id === week.stage);
-      const haystack = [week.title, week.summary, ...week.keywords, stage?.title ?? ''].join(' ').toLowerCase();
-      return (
-        <article
-          class={`week-card stage-${week.stage}`}
-          data-week-card
-          data-stage={week.stage}
-          data-search={haystack}
-          data-progress-key={`${language.id}:${week.slug}`}
-        >
-          <div class="week-index">{String(week.week).padStart(2, '0')}</div>
-          <div>
-            <p class="stage-label">{stage?.title}</p>
-            <h3><a href={weekPath(language.id, week.week)}>{week.title}</a></h3>
-            <p class="muted">{week.summary}</p>
-            <div class="chip-row">
-              {week.keywords.map((keyword) => <span class="chip">{keyword}</span>)}
+  <div data-view-panel="functional">
+    <div class="toolbar no-print" data-roadmap-toolbar>
+      <button type="button" class="chip is-active" data-stage-filter="all">全部阶段</button>
+      {language.stages.map((stage) => (
+        <button type="button" class="chip" data-stage-filter={String(stage.id)}>{stage.title}</button>
+      ))}
+      <label class="sr-only" for="week-search">搜索周次</label>
+      <input id="week-search" type="search" placeholder="搜索课题、关键词或例句功能…" data-week-search />
+    </div>
+
+    {language.stages.map((stage) => (
+      <section class={`panel stage-${stage.id}`} data-stage-section={stage.id} style="margin-bottom:16px">
+        <p class="stage-label">阶段 {stage.id}</p>
+        <h2>{stage.title}</h2>
+        <p class="muted">{stage.summary}</p>
+      </section>
+    ))}
+
+    <div class="week-list" data-week-list>
+      {weeks.map((week) => {
+        const stage = language.stages.find((item) => item.id === week.stage);
+        const haystack = [week.title, week.summary, week.jlptLevel ?? '', week.jlptFocus ?? '', ...week.keywords, stage?.title ?? ''].join(' ').toLowerCase();
+        return (
+          <article
+            class={`week-card stage-${week.stage}`}
+            data-week-card
+            data-stage={week.stage}
+            data-search={haystack}
+            data-progress-key={`${language.id}:${week.slug}`}
+          >
+            <div class="week-index">{String(week.week).padStart(2, '0')}</div>
+            <div>
+              <p class="stage-label">{stage?.title}</p>
+              <h3><a href={weekPath(language.id, week.week)}>{week.title}</a></h3>
+              <p class="muted">{week.summary}</p>
+              <div class="chip-row">
+                {week.jlptLevel && <span class={`jlpt-badge jlpt-${week.jlptLevel.toLowerCase()}`}>JLPT {week.jlptLevel}</span>}
+                {week.keywords.map((keyword) => <span class="chip">{keyword}</span>)}
+              </div>
             </div>
-          </div>
-          <label class="mastered no-print">
-            <input type="checkbox" data-week-complete />
-            完成
-          </label>
-        </article>
-      );
-    })}
+            <label class="mastered no-print">
+              <input type="checkbox" data-week-complete />
+              完成
+            </label>
+          </article>
+        );
+      })}
+    </div>
   </div>
+
+  {isJapanese && jlpt && (
+    <div data-view-panel="jlpt" hidden>
+      <section class="panel callout">
+        <p class="kicker">先过 N5</p>
+        <h2>建议优先完成的周次</h2>
+        <p>{jlpt.n5Callout}</p>
+      </section>
+
+      <div class="toolbar no-print" data-jlpt-toolbar>
+        <button type="button" class="chip is-active" data-jlpt-filter="all">全部</button>
+        {jlpt.tiers.map((tier) => (
+          <button type="button" class="chip" data-jlpt-filter={tier.id}>{tier.id}</button>
+        ))}
+      </div>
+
+      {jlpt.tiers.map((tier) => (
+        <section class={`panel jlpt-section jlpt-${tier.id.toLowerCase()}`} data-jlpt-section={tier.id} style="margin-bottom:16px">
+          <p class="kicker">{tier.title}</p>
+          <h2>{tier.goal}</h2>
+          <p class="muted">{tier.studyTip}</p>
+          <p><strong data-jlpt-progress-label={tier.id}>已完成 0 / {tier.weeks.length} 周</strong></p>
+          <div class="progress" aria-hidden="true"><span data-jlpt-progress-bar={tier.id}></span></div>
+          <div class="week-list" style="margin-top:14px">
+            {weeks.filter((week) => week.jlptLevel === tier.id).map((week) => (
+              <article
+                class={`week-card stage-${week.stage}`}
+                data-jlpt-week-card
+                data-jlpt={week.jlptLevel}
+                data-progress-key={`${language.id}:${week.slug}`}
+              >
+                <div class="week-index">{String(week.week).padStart(2, '0')}</div>
+                <div>
+                  <p class="stage-label">
+                    <span class={`jlpt-badge jlpt-${tier.id.toLowerCase()}`}>JLPT {tier.id}</span>
+                    · 第 {week.week} 周
+                  </p>
+                  <h3><a href={weekPath(language.id, week.week)}>{week.title}</a></h3>
+                  <p class="muted">{week.jlptFocus}</p>
+                </div>
+                <label class="mastered no-print">
+                  <input type="checkbox" data-week-complete />
+                  完成
+                </label>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )}
 </BaseLayout>
 
 <script>
   const STORE = 'grammar-skeleton';
+  const VIEW_KEY = `${STORE}:ja-roadmap-view`;
   const progress = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
   const cards = [...document.querySelectorAll('[data-week-card]')];
+  const jlptCards = [...document.querySelectorAll('[data-jlpt-week-card]')];
   const search = document.querySelector('[data-week-search]');
   let stage = 'all';
+  let jlptFilter = 'all';
+
+  function readProgress() {
+    return JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
+  }
 
   function applyFilters() {
     const query = (search?.value || '').trim().toLowerCase();
@@ -86,6 +169,51 @@ const weeks = getWeeks(language.id);
     });
   }
 
+  function applyJlptFilter() {
+    document.querySelectorAll('[data-jlpt-section]').forEach((section) => {
+      const id = section.getAttribute('data-jlpt-section');
+      section.classList.toggle('hidden', jlptFilter !== 'all' && jlptFilter !== id);
+    });
+  }
+
+  function updateJlptProgress() {
+    const current = readProgress();
+    document.querySelectorAll('[data-jlpt-section]').forEach((section) => {
+      const id = section.getAttribute('data-jlpt-section');
+      const sectionCards = [...section.querySelectorAll('[data-jlpt-week-card]')];
+      const done = sectionCards.filter((card) => current[card.getAttribute('data-progress-key')]?.complete).length;
+      const total = sectionCards.length;
+      const label = section.querySelector(`[data-jlpt-progress-label="${id}"]`);
+      const bar = section.querySelector(`[data-jlpt-progress-bar="${id}"]`);
+      if (label) label.textContent = `已完成 ${done} / ${total} 周`;
+      if (bar) bar.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    });
+  }
+
+  function syncCheckboxes() {
+    const current = readProgress();
+    document.querySelectorAll('[data-progress-key]').forEach((card) => {
+      const key = card.getAttribute('data-progress-key');
+      const box = card.querySelector('[data-week-complete]');
+      if (!key || !box) return;
+      box.checked = Boolean(current[key]?.complete);
+    });
+    updateJlptProgress();
+  }
+
+  function setView(mode) {
+    const next = mode === 'jlpt' ? 'jlpt' : 'functional';
+    document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+      panel.hidden = panel.getAttribute('data-view-panel') !== next;
+    });
+    document.querySelectorAll('[data-view-mode]').forEach((button) => {
+      const active = button.getAttribute('data-view-mode') === next;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    localStorage.setItem(VIEW_KEY, next);
+  }
+
   document.querySelectorAll('[data-stage-filter]').forEach((button) => {
     button.addEventListener('click', () => {
       stage = button.getAttribute('data-stage-filter') || 'all';
@@ -96,17 +224,38 @@ const weeks = getWeeks(language.id);
     });
   });
 
-  search?.addEventListener('input', applyFilters);
-
-  cards.forEach((card) => {
-    const key = card.getAttribute('data-progress-key');
-    const box = card.querySelector('[data-week-complete]');
-    if (!key || !box) return;
-    box.checked = Boolean(progress[key]?.complete);
-    box.addEventListener('change', () => {
-      const current = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
-      current[key] = { ...(current[key] || {}), complete: box.checked };
-      localStorage.setItem(`${STORE}:progress`, JSON.stringify(current));
+  document.querySelectorAll('[data-jlpt-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      jlptFilter = button.getAttribute('data-jlpt-filter') || 'all';
+      document.querySelectorAll('[data-jlpt-filter]').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+      });
+      applyJlptFilter();
     });
   });
+
+  document.querySelectorAll('[data-view-mode]').forEach((button) => {
+    button.addEventListener('click', () => setView(button.getAttribute('data-view-mode')));
+  });
+
+  search?.addEventListener('input', applyFilters);
+
+  document.querySelectorAll('[data-week-complete]').forEach((box) => {
+    const card = box.closest('[data-progress-key]');
+    const key = card?.getAttribute('data-progress-key');
+    if (!key) return;
+    box.addEventListener('change', () => {
+      const current = readProgress();
+      current[key] = { ...(current[key] || {}), complete: box.checked };
+      localStorage.setItem(`${STORE}:progress`, JSON.stringify(current));
+      syncCheckboxes();
+    });
+  });
+
+  syncCheckboxes();
+
+  if (document.querySelector('[data-ja-view-switch]')) {
+    const saved = localStorage.getItem(VIEW_KEY);
+    setView(saved === 'jlpt' ? 'jlpt' : 'functional');
+  }
 </script>

@@ -18,6 +18,8 @@ npm run preview
 ## 学习结构
 
 - 英语 18 周，日语 20 周，各分 4 个阶段。
+- 日语路线图有两套视图：按表达功能的 20 周主线，以及按 JLPT `N5 → N4 → N3` 的分级视图。两套视图共用同一份本机完成进度。
+- 另有独立的动漫语境例句模块 `/B/ja/anime/`，用对照卡比较动漫语气和现实日常说法。
 - 每周固定 10 句，功能依次为：基础肯定、否定、疑问、人称/时态变换 ×2、语法叠加 ×2、口语高频、日记第一人称、书面/长句。
 - 三条并行轨道：精读骨架、砸听、泛读；外加跟读和日记微输出。
 - 进度、掌握勾选、习惯打卡和日记草稿都存在浏览器 `localStorage`，不会上传。
@@ -34,6 +36,11 @@ src/data/
   ja/
     meta.json
     weeks/week-01.json … week-20.json
+    anime/
+      meta.json
+      conan.json
+      wuthering-waves.json
+      guilty-crown.json
 ```
 
 - 改某一周：只编辑对应的 `week-XX.json`。
@@ -45,8 +52,11 @@ src/data/
 - `rule.whatItDoes` / `howItWorks` / `commonPitfall`
 - 恰好 10 句，每句有 `sentence`、`reading`、`translation`、`formTag`、`note`
 - `microOutput.shadowingTip` 与 2–3 条 `diaryPrompts`
+- 日语周次另外包含 `jlptLevel`（`N5` / `N4` / `N3`）和一句 `jlptFocus`
 
-`npm run validate` 和 `npm run build` 会用同一套字段规则检查全部 38 周。
+`src/data/ja/meta.json` 的 `jlpt` 字段说明三个等级的目标、学习提示，以及两套视图如何互补。动漫模块数据与周次 JSON 分开：每部作品 12–15 张对照卡，字段包括动漫句、日常替换句、读音、翻译、语气说明、`jlptLevel` 和 `relatedWeek`。
+
+`npm run validate` 和 `npm run build` 会检查全部 38 周、日语 JLPT 字段，以及 `src/data/ja/anime/` 下的对照卡。
 
 ## GitHub Pages
 
