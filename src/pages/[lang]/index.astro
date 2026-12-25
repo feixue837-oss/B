@@ -246,7 +246,11 @@ const jlpt = language.jlpt;
     if (!key) return;
     box.addEventListener('change', () => {
       const current = readProgress();
-      current[key] = { ...(current[key] || {}), complete: box.checked };
+      current[key] = {
+        mastered: Array.isArray(current[key]?.mastered) ? current[key].mastered : [],
+        ...(current[key] || {}),
+        complete: box.checked,
+      };
       localStorage.setItem(`${STORE}:progress`, JSON.stringify(current));
       syncCheckboxes();
     });

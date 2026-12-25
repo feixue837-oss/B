@@ -105,7 +105,12 @@ const storeKey = `${language.id}:${week.slug}`;
     const key = page.getAttribute('data-store-key');
     const speechLang = page.getAttribute('data-speech-lang') || 'en-US';
     const progress = JSON.parse(localStorage.getItem(`${STORE}:progress`) || '{}');
-    const state = progress[key] || { mastered: [], complete: false };
+    const saved = progress[key] || {};
+    const state = {
+      ...saved,
+      mastered: Array.isArray(saved.mastered) ? saved.mastered : [],
+      complete: Boolean(saved.complete),
+    };
 
     const translationBtn = document.querySelector('[data-toggle-translation]');
     const readingBtn = document.querySelector('[data-toggle-reading]');

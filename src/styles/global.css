@@ -294,6 +294,7 @@ button[aria-pressed="true"], .chip.is-active {
   justify-content: space-between;
   gap: 10px;
   align-items: start;
+  flex-wrap: wrap;
 }
 
 .sentence-text {
@@ -310,6 +311,8 @@ button[aria-pressed="true"], .chip.is-active {
 .icon-btn {
   min-width: 40px;
   min-height: 40px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .mastered {
@@ -362,9 +365,9 @@ button[aria-pressed="true"], .chip.is-active {
   color: white;
 }
 
-.jlpt-n5 { background: #2f6f62; }
-.jlpt-n4 { background: #3d5a80; }
-.jlpt-n3 { background: #7a4e6d; }
+.jlpt-badge.jlpt-n5 { background: #2f6f62; }
+.jlpt-badge.jlpt-n4 { background: #3d5a80; }
+.jlpt-badge.jlpt-n3 { background: #7a4e6d; }
 
 .jlpt-meta {
   display: flex;
