@@ -26,7 +26,7 @@ npm run preview
 
 ## 课程文档
 
-排序依据、参考书目和公开指南见 [CURRICULUM-RATIONALE.md](CURRICULUM-RATIONALE.md)。
+排序依据、参考书目和公开指南见 [CURRICULUM-RATIONALE.md](CURRICULUM-RATIONALE.md)。学习交流存档与当前使用配置见 [STUDY-LOG.md](STUDY-LOG.md)。
 
 ## 解耦数据
 
