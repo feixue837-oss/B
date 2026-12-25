@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BeginnerSegControls from '../../components/BeginnerSegControls.astro';
+import BeginnerSegScript from '../../components/BeginnerSegScript.astro';
+import JaSentence from '../../components/JaSentence.astro';
 import { getAnimeItemsForWeek } from '../../lib/anime';
 import { getAllWeekParams, getLanguage, getWeek, getWeeks } from '../../lib/data';
 import { animePath, languagePath, weekPath } from '../../lib/paths';
+import { getAnimeSentenceTokens, getWeekSentenceTokens } from '../../lib/tokens';
 
 export function getStaticPaths() {
   return getAllWeekParams().map((item) => ({
@@ -21,6 +25,7 @@ const prev = week.week > 1 ? weekPath(language.id, week.week - 1) : languagePath
 const next = week.week < weeks.length ? weekPath(language.id, week.week + 1) : languagePath(language.id);
 const storeKey = `${language.id}:${week.slug}`;
 const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
+const isJapanese = language.id === 'ja';
 ---
 <BaseLayout title={`第 ${week.week} 周 · ${week.title}`} current={language.id} description={week.summary}>
   <article class={`stage-${week.stage}`} data-study-page data-store-key={storeKey} data-speech-lang={language.speechLang}>
@@ -58,6 +63,7 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
       <div class="study-actions no-print">
         <button type="button" data-toggle-translation aria-pressed="false">隐藏中文，自测</button>
         <button type="button" data-toggle-reading aria-pressed="false">隐藏{language.readingLabel}</button>
+        {isJapanese && <BeginnerSegControls />}
         <button type="button" class="primary" data-complete-week>标记本周完成</button>
         <button type="button" onclick="window.print()">打印本周</button>
       </div>
@@ -70,8 +76,12 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
               <span class="form-tag" data-tag={item.formTag}>{index + 1} · {item.formTag}</span>
               <button class="icon-btn no-print" type="button" data-speak={item.sentence} aria-label={`朗读第 ${index + 1} 句`}>朗读</button>
             </div>
-            <p class="sentence-text">{item.sentence}</p>
-            <p class="reading" data-reading>{item.reading}</p>
+            {isJapanese ? (
+              <JaSentence text={item.sentence} tokens={getWeekSentenceTokens(week.week, item.sentence)} />
+            ) : (
+              <p class="sentence-text">{item.sentence}</p>
+            )}
+            <p class={`reading ${isJapanese ? 'ja-full-reading' : ''}`} data-reading>{item.reading}</p>
             <p class="translation" data-translation>{item.translation}</p>
             <p class="note">{item.note}</p>
             <label class="mastered no-print">
@@ -111,8 +121,8 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
                 )}
                 <p class="source-scene">{item.scene}</p>
                 <p class="kicker">{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</p>
-                <p class="sentence-text">{item.animeSentence}</p>
-                <p class="reading" data-reading>{item.animeReading}</p>
+                <JaSentence text={item.animeSentence} tokens={getAnimeSentenceTokens(item.id, 'anime', item.animeSentence)} />
+                <p class="reading ja-full-reading" data-reading>{item.animeReading}</p>
                 <p class="translation" data-translation>{item.animeTranslation}</p>
                 <p class="note">{item.toneNote}</p>
               </div>
@@ -121,8 +131,8 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
                   <p class="kicker">现实日常对照版</p>
                   <button class="icon-btn no-print" type="button" data-speak={item.dailySentence} aria-label="朗读现实日常句">朗读</button>
                 </div>
-                <p class="sentence-text">{item.dailySentence}</p>
-                <p class="reading" data-reading>{item.dailyReading}</p>
+                <JaSentence text={item.dailySentence} tokens={getAnimeSentenceTokens(item.id, 'daily', item.dailySentence)} />
+                <p class="reading ja-full-reading" data-reading>{item.dailyReading}</p>
                 <p class="translation" data-translation>{item.dailyTranslation}</p>
               </div>
               <label class="mastered no-print">
@@ -150,6 +160,7 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
       <a class="btn" href={next}>{week.week < weeks.length ? '下一周' : '返回路线图'}</a>
     </nav>
   </article>
+  {isJapanese && <BeginnerSegScript />}
 </BaseLayout>
 
 <script>
@@ -201,6 +212,7 @@ const animeItems = language.id === 'ja' ? getAnimeItemsForWeek(week.week) : [];
       readingBtn.setAttribute('aria-pressed', String(hidden));
       readingBtn.textContent = hidden ? `显示${readingBtn.dataset.label || '读音'}` : readingBtn.textContent.replace('显示', '隐藏');
       document.querySelectorAll('[data-reading]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+      document.documentElement.classList.toggle('hide-ruby', hidden);
     });
     if (readingBtn) {
       readingBtn.dataset.label = readingBtn.textContent.replace('隐藏', '');

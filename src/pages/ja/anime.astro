@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BeginnerSegControls from '../../components/BeginnerSegControls.astro';
+import BeginnerSegScript from '../../components/BeginnerSegScript.astro';
+import JaSentence from '../../components/JaSentence.astro';
 import { getAnimeItems, getAnimeMeta, getAnimeSeries } from '../../lib/anime';
 import { languagePath, weekPath } from '../../lib/paths';
+import { getAnimeSentenceTokens } from '../../lib/tokens';
 
 const meta = getAnimeMeta();
 const series = getAnimeSeries();
@@ -59,6 +63,7 @@ const contextCount = items.filter((item) => item.sourceType === 'context').lengt
   <div class="study-actions no-print">
     <button type="button" data-toggle-translation aria-pressed="false">隐藏中文，自测</button>
     <button type="button" data-toggle-reading aria-pressed="false">隐藏假名注音</button>
+    <BeginnerSegControls />
   </div>
   <p class="muted no-print" data-speech-status></p>
   <p class="muted" data-anime-count>显示 {items.length} / {items.length} 张对照卡</p>
@@ -107,8 +112,8 @@ const contextCount = items.filter((item) => item.sourceType === 'context').lengt
             )}
             <p class="source-scene">{item.scene}</p>
             <p class="kicker">{item.sourceType === 'canonical' ? '原台词' : '语境例句'}</p>
-            <p class="sentence-text">{item.animeSentence}</p>
-            <p class="reading" data-reading>{item.animeReading}</p>
+            <JaSentence text={item.animeSentence} tokens={getAnimeSentenceTokens(item.id, 'anime', item.animeSentence)} />
+            <p class="reading ja-full-reading" data-reading>{item.animeReading}</p>
             <p class="translation" data-translation>{item.animeTranslation}</p>
             <p class="note">{item.toneNote}</p>
           </div>
@@ -117,8 +122,8 @@ const contextCount = items.filter((item) => item.sourceType === 'context').lengt
               <p class="kicker">现实日常对照版</p>
               <button class="icon-btn no-print" type="button" data-speak={item.dailySentence} aria-label="朗读现实日常句">朗读</button>
             </div>
-            <p class="sentence-text">{item.dailySentence}</p>
-            <p class="reading" data-reading>{item.dailyReading}</p>
+            <JaSentence text={item.dailySentence} tokens={getAnimeSentenceTokens(item.id, 'daily', item.dailySentence)} />
+            <p class="reading ja-full-reading" data-reading>{item.dailyReading}</p>
             <p class="translation" data-translation>{item.dailyTranslation}</p>
           </div>
           <label class="mastered no-print">
@@ -225,6 +230,7 @@ const contextCount = items.filter((item) => item.sourceType === 'context').lengt
     readingBtn.setAttribute('aria-pressed', String(hidden));
     readingBtn.textContent = hidden ? '显示假名注音' : '隐藏假名注音';
     document.querySelectorAll('[data-reading]').forEach((node) => node.classList.toggle('is-hidden', hidden));
+    document.documentElement.classList.toggle('hide-ruby', hidden);
   });
 
   const mastered = readMastered();
@@ -262,3 +268,4 @@ const contextCount = items.filter((item) => item.sourceType === 'context').lengt
     button.addEventListener('click', () => speak(button.getAttribute('data-speak') || ''));
   });
 </script>
+<BeginnerSegScript />

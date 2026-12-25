@@ -1,0 +1,95 @@
+---
+---
+<script>
+  const STORE = 'grammar-skeleton';
+  const SEG_KEY = `${STORE}:ja-beginner-seg`;
+  const toggle = document.querySelector('[data-toggle-segmentation]');
+  const legend = document.querySelector('[data-seg-legend]');
+  const popover = document.querySelector('[data-token-popover]');
+
+  function readEnabled() {
+    const saved = localStorage.getItem(SEG_KEY);
+    return saved === null ? true : saved === '1';
+  }
+
+  function applySegmentation(enabled) {
+    document.documentElement.classList.toggle('beginner-seg', enabled);
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.textContent = enabled ? '初学分词：开' : '初学分词：关';
+    }
+    if (legend) legend.hidden = !enabled;
+    if (!enabled) hidePopover();
+  }
+
+  function hidePopover() {
+    if (!popover) return;
+    popover.hidden = true;
+  }
+
+  function placePopover(anchor) {
+    if (!popover) return;
+    const rect = anchor.getBoundingClientRect();
+    const width = Math.min(280, window.innerWidth - 16);
+    popover.style.width = `${width}px`;
+    popover.hidden = false;
+    const popRect = popover.getBoundingClientRect();
+    let left = rect.left;
+    let top = rect.bottom + 8;
+    if (left + width > window.innerWidth - 8) left = window.innerWidth - width - 8;
+    if (left < 8) left = 8;
+    if (top + popRect.height > window.innerHeight - 8) top = Math.max(8, rect.top - popRect.height - 8);
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+  }
+
+  function showPopover(token) {
+    if (!popover) return;
+    const surface = token.getAttribute('data-surface') || '';
+    const reading = token.getAttribute('data-token-reading') || '';
+    const gloss = token.getAttribute('data-gloss') || '';
+    const role = token.getAttribute('data-role') || '';
+    const base = token.getAttribute('data-base') || '';
+    popover.querySelector('[data-pop-surface]').textContent = surface;
+    popover.querySelector('[data-pop-reading]').textContent = reading;
+    popover.querySelector('[data-pop-gloss]').textContent = gloss;
+    popover.querySelector('[data-pop-role]').textContent = role;
+    const baseRow = popover.querySelector('[data-pop-base-row]');
+    const baseNode = popover.querySelector('[data-pop-base]');
+    if (base && base !== surface) {
+      baseRow.hidden = false;
+      baseNode.textContent = base;
+    } else {
+      baseRow.hidden = true;
+    }
+    placePopover(token);
+  }
+
+  applySegmentation(readEnabled());
+
+  toggle?.addEventListener('click', () => {
+    const enabled = toggle.getAttribute('aria-pressed') !== 'true';
+    localStorage.setItem(SEG_KEY, enabled ? '1' : '0');
+    applySegmentation(enabled);
+  });
+
+  document.querySelectorAll('[data-ja-token]').forEach((token) => {
+    token.addEventListener('click', (event) => {
+      event.stopPropagation();
+      showPopover(token);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!popover || popover.hidden) return;
+    if (event.target instanceof Node && (popover.contains(event.target) || event.target.closest?.('[data-ja-token]'))) return;
+    hidePopover();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hidePopover();
+  });
+
+  window.addEventListener('resize', hidePopover);
+  window.addEventListener('scroll', hidePopover, true);
+</script>

@@ -306,6 +306,91 @@ button[aria-pressed="true"], .chip.is-active {
 
 .translation.is-hidden, .reading.is-hidden { display: none; }
 
+html.beginner-seg .plain-sentence,
+html:not(.beginner-seg) .segmented-sentence,
+html.beginner-seg .ja-full-reading {
+  display: none;
+}
+
+.segmented-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 0.42em;
+  align-items: flex-end;
+  line-height: 1.9;
+}
+
+.ja-token {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 0.08em;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ja-token:hover,
+.ja-token:focus-visible {
+  background: color-mix(in srgb, var(--forest) 10%, white);
+  outline: none;
+}
+
+.ja-token.kind-particle {
+  background: #e7eef6;
+  color: #2c4a66;
+}
+
+.ja-token.kind-grammar {
+  background: #f3e6d4;
+  color: #7a4a22;
+}
+
+.ja-punct { padding: 0 0.05em; }
+
+.ja-token ruby rt,
+.ja-token [data-ruby] {
+  font-size: 0.62em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html.hide-ruby [data-ruby] { visibility: hidden; }
+
+.seg-legend {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.legend-item { display: inline-flex; gap: 4px; align-items: center; }
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch.particle { background: #c5d5e6; }
+.swatch.grammar { background: #e2c7a4; }
+
+.token-popover {
+  position: fixed;
+  z-index: 40;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  max-width: calc(100vw - 16px);
+}
+
+.token-popover p { margin: 4px 0; }
+.token-popover-word { font-size: 1.15rem; font-weight: 700; }
+
 .note { color: var(--muted); font-size: 0.92rem; }
 
 .icon-btn {
@@ -477,6 +562,9 @@ button[aria-pressed="true"], .chip.is-active {
     break-inside: avoid;
   }
   .translation.is-hidden, .reading.is-hidden { display: block !important; }
+  .token-popover, .seg-legend { display: none !important; }
+  html.beginner-seg .plain-sentence { display: none !important; }
+  html:not(.beginner-seg) .segmented-sentence { display: none !important; }
   [data-view-panel][hidden] { display: none !important; }
   a { color: black; text-decoration: none; }
 }

@@ -1,0 +1,1378 @@
+{
+  "week": 19,
+  "sentences": [
+    {
+      "sentence": "この地図は初めて来る人にとって分かりやすい。",
+      "tokens": [
+        {
+          "surface": "この",
+          "reading": "この",
+          "base": "この",
+          "role": "连体词",
+          "gloss": "这个",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "地図",
+          "reading": "ちず",
+          "base": "地図",
+          "role": "名词",
+          "gloss": "地图",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "初めて",
+          "reading": "はじめて",
+          "base": "初めて",
+          "role": "副词",
+          "gloss": "第一次",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "来る",
+          "reading": "くる",
+          "base": "来る",
+          "role": "动词",
+          "gloss": "来",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "人",
+          "reading": "ひと",
+          "base": "人",
+          "role": "名词",
+          "gloss": "人",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "にとって",
+          "reading": "にとって",
+          "base": "にとって",
+          "role": "助词",
+          "gloss": "对……来说",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "分かり",
+          "reading": "わかり",
+          "base": "分かる",
+          "role": "动词",
+          "gloss": "明白",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "やすい",
+          "reading": "やすい",
+          "base": "やすい",
+          "role": "形容词",
+          "gloss": "容易",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "その噂については、まだ何も聞いていません。",
+      "tokens": [
+        {
+          "surface": "その",
+          "reading": "その",
+          "base": "その",
+          "role": "连体词",
+          "gloss": "那个",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "噂",
+          "reading": "うわさ",
+          "base": "噂",
+          "role": "名词",
+          "gloss": "传闻",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "について",
+          "reading": "について",
+          "base": "について",
+          "role": "助词",
+          "gloss": "关于",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "base": "、",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "まだ",
+          "reading": "まだ",
+          "base": "まだ",
+          "role": "副词",
+          "gloss": "还、尚未",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "何",
+          "reading": "なに",
+          "base": "何",
+          "role": "名词",
+          "gloss": "什么",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "も",
+          "reading": "も",
+          "base": "も",
+          "role": "助词",
+          "gloss": "也",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "聞い",
+          "reading": "きい",
+          "base": "聞く",
+          "role": "动词",
+          "gloss": "听、问",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "て",
+          "reading": "て",
+          "base": "て",
+          "role": "助词",
+          "gloss": "连接动作",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "い",
+          "reading": "い",
+          "base": "いる",
+          "role": "动词",
+          "gloss": "有、在",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "ません",
+          "reading": "ません",
+          "base": "ます",
+          "role": "助动词",
+          "gloss": "不……（礼貌否定）",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "料金は年齢によって変わりますか。",
+      "tokens": [
+        {
+          "surface": "料金",
+          "reading": "りょうきん",
+          "base": "料金",
+          "role": "名词",
+          "gloss": "费用",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "年齢",
+          "reading": "ねんれい",
+          "base": "年齢",
+          "role": "名词",
+          "gloss": "年龄",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "によって",
+          "reading": "によって",
+          "base": "によって",
+          "role": "助词",
+          "gloss": "根据、由于",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "変わり",
+          "reading": "かわり",
+          "base": "変わる",
+          "role": "动词",
+          "gloss": "改变",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "ます",
+          "reading": "ます",
+          "base": "ます",
+          "role": "助动词",
+          "gloss": "礼貌词尾",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "か",
+          "reading": "か",
+          "base": "か",
+          "role": "助词",
+          "gloss": "吗",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "終電が早いわけだ。駅前の店が九時に閉まる。",
+      "tokens": [
+        {
+          "surface": "終電",
+          "reading": "しゅうでん",
+          "base": "終電",
+          "role": "名词",
+          "gloss": "末班电车",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "base": "が",
+          "role": "助词",
+          "gloss": "主语；但是",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "早い",
+          "reading": "はやい",
+          "base": "早い",
+          "role": "形容词",
+          "gloss": "早",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "わけ",
+          "reading": "わけ",
+          "base": "わけ",
+          "role": "名词",
+          "gloss": "道理、难怪",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "駅前",
+          "reading": "えきまえ",
+          "base": "駅前",
+          "role": "名词",
+          "gloss": "车站前",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "base": "の",
+          "role": "助词",
+          "gloss": "的",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "店",
+          "reading": "みせ",
+          "base": "店",
+          "role": "名词",
+          "gloss": "店",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "base": "が",
+          "role": "助词",
+          "gloss": "主语；但是",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "九",
+          "reading": "きゅう",
+          "base": "九",
+          "role": "名词",
+          "gloss": "九",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "時",
+          "reading": "じ",
+          "base": "時",
+          "role": "名词",
+          "gloss": "时候",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "base": "に",
+          "role": "助词",
+          "gloss": "在、向",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "閉まる",
+          "reading": "しまる",
+          "base": "閉まる",
+          "role": "动词",
+          "gloss": "关上",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "子供のころは、よくこの川で遊んだものだ。",
+      "tokens": [
+        {
+          "surface": "子供",
+          "reading": "こども",
+          "base": "子供",
+          "role": "名词",
+          "gloss": "孩子",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "base": "の",
+          "role": "助词",
+          "gloss": "的",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "ころ",
+          "reading": "ころ",
+          "base": "ころ",
+          "role": "名词",
+          "gloss": "时候",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "base": "、",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "よく",
+          "reading": "よく",
+          "base": "よく",
+          "role": "副词",
+          "gloss": "经常、好好地",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "この",
+          "reading": "この",
+          "base": "この",
+          "role": "连体词",
+          "gloss": "这个",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "川",
+          "reading": "かわ",
+          "base": "川",
+          "role": "名词",
+          "gloss": "河",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "で",
+          "reading": "で",
+          "base": "で",
+          "role": "助词",
+          "gloss": "在、用",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "遊ん",
+          "reading": "あそん",
+          "base": "遊ぶ",
+          "role": "动词",
+          "gloss": "玩",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "もの",
+          "reading": "もの",
+          "base": "もの",
+          "role": "名词",
+          "gloss": "东西",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "参加者にとって大切なのは、期限までに資料を提出することだ。",
+      "tokens": [
+        {
+          "surface": "参加",
+          "reading": "さんか",
+          "base": "参加",
+          "role": "名词",
+          "gloss": "参加",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "者",
+          "reading": "しゃ",
+          "base": "者",
+          "role": "名词",
+          "gloss": "人",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "にとって",
+          "reading": "にとって",
+          "base": "にとって",
+          "role": "助词",
+          "gloss": "对……来说",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "大切",
+          "reading": "たいせつ",
+          "base": "大切",
+          "role": "形容动词",
+          "gloss": "重要",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "な",
+          "reading": "な",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "啊；な形容词连接",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "base": "の",
+          "role": "名词",
+          "gloss": "的",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "base": "、",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "期限",
+          "reading": "きげん",
+          "base": "期限",
+          "role": "名词",
+          "gloss": "期限",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "まで",
+          "reading": "まで",
+          "base": "まで",
+          "role": "助词",
+          "gloss": "直到",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "base": "に",
+          "role": "助词",
+          "gloss": "在、向",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "資料",
+          "reading": "しりょう",
+          "base": "資料",
+          "role": "名词",
+          "gloss": "资料",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "base": "を",
+          "role": "助词",
+          "gloss": "宾语",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "提出",
+          "reading": "ていしゅつ",
+          "base": "提出",
+          "role": "名词",
+          "gloss": "提交",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "する",
+          "reading": "する",
+          "base": "する",
+          "role": "动词",
+          "gloss": "做",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "こと",
+          "reading": "こと",
+          "base": "こと",
+          "role": "名词",
+          "gloss": "事情",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "道が濡れているわけだ。夜のあいだに雨が降ったらしい。",
+      "tokens": [
+        {
+          "surface": "道",
+          "reading": "みち",
+          "base": "道",
+          "role": "名词",
+          "gloss": "路",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "base": "が",
+          "role": "助词",
+          "gloss": "主语；但是",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "濡れ",
+          "reading": "ぬれ",
+          "base": "濡れる",
+          "role": "动词",
+          "gloss": "湿",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "ている",
+          "reading": "ている",
+          "base": "ている",
+          "role": "核心句型",
+          "gloss": "正在……、处于……状态",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "わけ",
+          "reading": "わけ",
+          "base": "わけ",
+          "role": "名词",
+          "gloss": "道理、难怪",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "夜",
+          "reading": "よる",
+          "base": "夜",
+          "role": "名词",
+          "gloss": "夜晚",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "base": "の",
+          "role": "助词",
+          "gloss": "的",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "あいだ",
+          "reading": "あいだ",
+          "base": "あいだ",
+          "role": "名词",
+          "gloss": "期间",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "base": "に",
+          "role": "助词",
+          "gloss": "在、向",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "base": "雨",
+          "role": "名词",
+          "gloss": "雨",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "base": "が",
+          "role": "助词",
+          "gloss": "主语；但是",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "降っ",
+          "reading": "ふっ",
+          "base": "降る",
+          "role": "动词",
+          "gloss": "下（雨）",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "た",
+          "reading": "た",
+          "base": "た",
+          "role": "助动词",
+          "gloss": "过去",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "らしい",
+          "reading": "らしい",
+          "base": "らしい",
+          "role": "助动词",
+          "gloss": "好像、据说",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "その話、詳しく教えて。私にとっては大事なことなんだ。",
+      "tokens": [
+        {
+          "surface": "その",
+          "reading": "その",
+          "base": "その",
+          "role": "连体词",
+          "gloss": "那个",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "話",
+          "reading": "はなし",
+          "base": "話",
+          "role": "名词",
+          "gloss": "话",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "base": "、",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "詳しく",
+          "reading": "くわしく",
+          "base": "詳しい",
+          "role": "形容词",
+          "gloss": "详细",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "教え",
+          "reading": "おしえ",
+          "base": "教える",
+          "role": "动词",
+          "gloss": "教",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "て",
+          "reading": "て",
+          "base": "て",
+          "role": "助词",
+          "gloss": "连接动作",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "base": "私",
+          "role": "名词",
+          "gloss": "我",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "にとって",
+          "reading": "にとって",
+          "base": "にとって",
+          "role": "助词",
+          "gloss": "对……来说",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "大事",
+          "reading": "だいじ",
+          "base": "大事",
+          "role": "形容动词",
+          "gloss": "重要、珍惜",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "な",
+          "reading": "な",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "啊；な形容词连接",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "こと",
+          "reading": "こと",
+          "base": "こと",
+          "role": "名词",
+          "gloss": "事情",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "な",
+          "reading": "な",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "啊；な形容词连接",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "んだ",
+          "reading": "んだ",
+          "base": "のだ",
+          "role": "核心句型",
+          "gloss": "说明、强调（简体）",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "今日は文法について三十分復習した。続けることが大事なものだ。",
+      "tokens": [
+        {
+          "surface": "今日",
+          "reading": "きょう",
+          "base": "今日",
+          "role": "名词",
+          "gloss": "今天",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "文法",
+          "reading": "ぶんぽう",
+          "base": "文法",
+          "role": "名词",
+          "gloss": "语法",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "について",
+          "reading": "について",
+          "base": "について",
+          "role": "助词",
+          "gloss": "关于",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "三",
+          "reading": "さん",
+          "base": "三",
+          "role": "名词",
+          "gloss": "三",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "十",
+          "reading": "じゅう",
+          "base": "十",
+          "role": "名词",
+          "gloss": "十",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "分",
+          "reading": "ふん",
+          "base": "分",
+          "role": "名词",
+          "gloss": "分钟、部分",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "復習",
+          "reading": "ふくしゅう",
+          "base": "復習",
+          "role": "名词",
+          "gloss": "复习",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "し",
+          "reading": "し",
+          "base": "する",
+          "role": "动词",
+          "gloss": "做",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "た",
+          "reading": "た",
+          "base": "た",
+          "role": "助动词",
+          "gloss": "过去",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "続ける",
+          "reading": "つづける",
+          "base": "続ける",
+          "role": "动词",
+          "gloss": "继续",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "こと",
+          "reading": "こと",
+          "base": "こと",
+          "role": "名词",
+          "gloss": "事情",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "base": "が",
+          "role": "助词",
+          "gloss": "主语；但是",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "大事",
+          "reading": "だいじ",
+          "base": "大事",
+          "role": "形容动词",
+          "gloss": "重要、珍惜",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "な",
+          "reading": "な",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "啊；な形容词连接",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "もの",
+          "reading": "もの",
+          "base": "もの",
+          "role": "名词",
+          "gloss": "东西",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "base": "だ",
+          "role": "助动词",
+          "gloss": "是",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    },
+    {
+      "sentence": "結果は条件によって異なるため、詳細については案内ページをご確認ください。",
+      "tokens": [
+        {
+          "surface": "結果",
+          "reading": "けっか",
+          "base": "結果",
+          "role": "名词",
+          "gloss": "结果",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "条件",
+          "reading": "じょうけん",
+          "base": "条件",
+          "role": "名词",
+          "gloss": "条件",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "によって",
+          "reading": "によって",
+          "base": "によって",
+          "role": "助词",
+          "gloss": "根据、由于",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "異なる",
+          "reading": "ことなる",
+          "base": "異なる",
+          "role": "动词",
+          "gloss": "不同",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "ため",
+          "reading": "ため",
+          "base": "ため",
+          "role": "名词",
+          "gloss": "为了、因为",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "base": "、",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        },
+        {
+          "surface": "詳細",
+          "reading": "しょうさい",
+          "base": "詳細",
+          "role": "形容动词",
+          "gloss": "详情",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "について",
+          "reading": "について",
+          "base": "について",
+          "role": "助词",
+          "gloss": "关于",
+          "kind": "grammar",
+          "ruby": false
+        },
+        {
+          "surface": "は",
+          "reading": "わ",
+          "base": "は",
+          "role": "助词",
+          "gloss": "提示话题",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "案内",
+          "reading": "あんない",
+          "base": "案内",
+          "role": "名词",
+          "gloss": "引导",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "ページ",
+          "reading": "ぺーじ",
+          "base": "ページ",
+          "role": "名词",
+          "gloss": "页",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "base": "を",
+          "role": "助词",
+          "gloss": "宾语",
+          "kind": "particle",
+          "ruby": false
+        },
+        {
+          "surface": "ご",
+          "reading": "ご",
+          "base": "ご",
+          "role": "接头词",
+          "gloss": "接头敬语",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "確認",
+          "reading": "かくにん",
+          "base": "確認",
+          "role": "名词",
+          "gloss": "确认",
+          "kind": "plain",
+          "ruby": true
+        },
+        {
+          "surface": "ください",
+          "reading": "ください",
+          "base": "くださる",
+          "role": "动词",
+          "gloss": "给（尊敬）",
+          "kind": "plain",
+          "ruby": false
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "base": "。",
+          "role": "标点",
+          "gloss": "",
+          "kind": "punct",
+          "ruby": false
+        }
+      ]
+    }
+  ]
+}
